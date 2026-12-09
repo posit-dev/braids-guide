@@ -15,8 +15,9 @@ Click **Add data source** next to the **Data** heading. The dialog has three cho
      computer or by Workbench.
    - **Databases** lists the database drivers and data source names (DSNs) installed on your
      computer.
-3. Fill in what Braids asks for, then click **Test and Add**. If the R packages for the database,
-   such as `DBI` and `odbc`, aren't installed, Braids installs them first.
+3. Fill in what Braids asks for, then click **Add**. Braids tests the connection before it adds
+   the database. If the R packages for the database, such as `DBI` and `odbc`, aren't installed,
+   Braids installs them first.
 
 Braids saves your password or token in Positron's secure storage, not in the project. It queries
 the database directly when it needs data.
@@ -29,6 +30,8 @@ beside it:
 - **Value**: type the login itself. Braids keeps it for you only.
 - **Env var**: type the name of an environment variable that holds it, or pick one from the list.
   The list shows names set in your `.Renviron` files and in Positron's environment.
+
+![A PostgreSQL login that reads the user and password from `PGUSER` and `PGPASSWORD`.](images/login-variables.png){width=70%}
 
 When you choose **Env var**, Braids also saves the variable's name, but never its value, in the
 project. Collaborators are offered the same name when they log in, which suits a team where
