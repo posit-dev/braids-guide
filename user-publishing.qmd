@@ -1,0 +1,126 @@
+---
+title: "Publishing"
+---
+
+You can publish a report or dashboard to **Posit Connect** or **Posit Connect Cloud**, so others
+can see it.
+
+## Before you start
+
+The first time you click **Publish**, Braids asks where to publish. Choose **Posit Connect** or
+**Posit Connect Cloud**, then sign in:
+
+- For **Posit Connect**, enter your Connect address and click **Sign in with a browser**, then
+  approve the request in Connect. Choose **Use API key** instead if your administrator asks you
+  to.
+- For **Posit Connect Cloud**, sign in to your Connect Cloud account in the browser.
+
+::: {layout-ncol=2}
+![Choosing where to publish.](images/publish-destination.png)
+
+![Adding a Connect server.](images/publish-connect-server.png)
+:::
+
+Braids remembers the servers you add. To add another, or remove one, open the user menu and
+choose **Connect servers**.
+
+Publishing an R dashboard, or a source report that runs R, needs the `renv` R package installed.
+Braids uses it to work out which R packages to install on Connect.
+
+A Python dashboard or a source report that runs Python needs Python and a `requirements.txt`
+listing its packages. Braids uses the file in the project root if one exists, or the one saved
+with the document. If publishing says the file is missing, ask the assistant to create it and
+publish again.
+
+## Reports
+
+1. Open the report and click **Publish**.
+2. Choose where to publish it, then click **Continue**. The list shows whether the report has
+   already been published to each server.
+
+   ![Choosing a publishing target.](images/publish-target.png){width=60%}
+
+3. Choose how to publish the report:
+   - **Static**: Braids renders the report where Braids runs and uploads the finished page. Its
+     results don't change until you publish again. This is the simplest choice.
+   - **Source**: Braids uploads the report's source so Connect can render it. Choose the data
+     sources it needs (see [Data sources and credentials](#credentials)).
+   - **Scheduled**: like **Source**, but Connect re-renders the report on a schedule, so it
+     stays up to date with its data. Choose when it first runs, how often it repeats, and when
+     it ends.
+
+   ![Publishing a static report.](images/publish-report-static.png){width=60%}
+
+4. Click **Publish**.
+
+![A scheduled report: the data sources it uses, and when Connect re-renders it.](images/publish-report-scheduled.png){width=60%}
+
+## Dashboards
+
+A dashboard is a Shiny app, so it runs on Connect. Braids always uploads its source, and there's
+no choice of how to publish it.
+
+1. Open the dashboard and click **Publish**.
+2. Choose where to publish it, then click **Continue**.
+3. Tick the data sources the dashboard needs, and choose how Connect should log in to each (see
+   [Data sources and credentials](#credentials)).
+4. Click **Publish**. If you chose to send a saved login, click **Continue** instead, check what
+   Braids will send, then click **Publish**.
+
+## Data sources and credentials {#credentials}
+
+A report published as **Static** is rendered in your Desktop or Workbench session, or in your
+Braids server on Connect if you use Braids in the browser. It uses your access to the data and
+uploads only the finished page, so the published content never reads the data.
+
+For a dashboard or a report published as **Source** or **Scheduled**, Connect reads its data itself, so it needs its own way in to each data source. The publish dialog lists the
+project's data sources. Tick the ones to include, then choose credentials for each.
+
+![Publishing a dashboard that uses a pin, a database and an uploaded file.](images/publish-dashboard.png){width=80%}
+
+### Files
+
+Uploaded files are copied into the published content. They need no credentials.
+
+### Viewer credentials
+
+If your Connect server has an integration for the data source, choose it. Connect then logs in
+to the data source as each person who views the content, so they see only the data they're
+allowed to see. For example, choose a **Visitor API Key** integration so a dashboard reads a pin
+as its viewer, or an OAuth integration for Snowflake or Databricks.
+
+A report Connect re-renders on a schedule has no viewer, so it can only use a **Service Account**
+integration.
+
+### Your saved login
+
+If there's no integration, choose **Send its saved login**. Braids sends the username and password
+or token you saved for the data source to Connect, as environment variables on the published
+content. Before publishing, Braids lists what it will send, and you tick a box to confirm.
+
+![Braids lists the login it will send, and asks you to confirm.](images/publish-secrets.png){width=80%}
+
+::: {.callout-warning title="Viewers act as you"}
+If you choose to send saved login details everyone who can view the content uses your login.
+Through it, they can see and do anything you can in that data source. Use this only for data
+that everyone who can view the content is allowed to see, and limit who can view the content
+in Connect.
+:::
+
+### No credentials
+
+If you choose **No credentials**, Connect can't read the data source until someone sets up its
+login on Connect. Braids warns you before publishing.
+
+Connect Cloud can't read pins.
+
+## Updating published content
+
+After you publish, the **Publish** button changes:
+
+- **Republish**: the version you're looking at is already published. Click it to publish it
+  again.
+- **Publish update**: a different version is published. Click it to replace it with the version
+  you're looking at.
+
+Discarding a report or dashboard doesn't remove copies you've already published.

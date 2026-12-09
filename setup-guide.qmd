@@ -1,0 +1,55 @@
+---
+title: "Deployment Guide"
+subtitle: "For administrators: deploying the sync server, and configuring Braids for your users"
+---
+
+This guide is for administrators or technical users rolling Braids out to their organisation. Standard users don't need it: once Braids is set up, they follow the [User Guide](user-guide.qmd).
+
+## Rollout checklist
+
+1. **Deploy a sync server** on Posit Connect, if users will share projects
+   ([Sync server on Posit Connect](setup-sync-server.qmd)).
+2. **Choose an LLM provider**, and decide which providers and models users may pick
+   ([LLM provider](setup-llm-provider.qmd)).
+3. **Configure Positron** where your users run it, so Braids is on and uses your sync server
+   and provider: [Positron on Posit Workbench](setup-workbench.qmd) or
+   [Positron Desktop](setup-desktop.qmd).
+4. **Tell your users** what's been set up, and send them the [User Guide](user-guide.qmd). On
+   Desktop, they need to switch Positron to daily builds and update Posit Assistant themselves.
+
+As an optional extra, you can also host [Braids on Posit Connect](setup-connect.qmd), in the
+browser with no Positron.
+
+## How the pieces fit together
+
+When Braids runs inside Positron, it runs on the same computer as the user's R or Python session. It talks to
+four kinds of service, all optional except the AI model provider:
+
+```{mermaid}
+flowchart LR
+  subgraph user["Positron (Desktop or Workbench)"]
+    braids["   Braids   "]
+    r["R / Python session"]
+    local["Projects,<br>conversations, files"]
+    braids --> r
+    braids --> local
+  end
+  llm["AI model provider<br>(Bedrock, …)"]
+  subgraph connect["Posit Connect"]
+    sync["Sync server<br>(content item)"]
+    pins["Pins"]
+    pub["Published reports"]
+  end
+  db[("Databases<br>(Snowflake, Databricks, ODBC)")]
+  braids -- "prompts, code output" --> llm
+  local -- "sync" --> sync
+  r -- "read pins" --> pins
+  braids -- "publish" --> pub
+  r -- "queries" --> db
+```
+
+- **The AI model provider** receives prompts, along with the context the assistant gathers.
+- **The sync server** stores projects users share or open from project links. It is a Python app deployed to Posit Connect. It
+  does not call any AI model.
+- **Posit Connect** also hosts pins and published reports.
+- **Databases** are queried directly from the user's R session. Credentials are not synced.

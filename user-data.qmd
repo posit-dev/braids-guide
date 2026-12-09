@@ -1,0 +1,48 @@
+---
+title: "Loading Data"
+---
+
+Click **Add data source** next to the **Data** heading. The dialog has three choices on the left:
+**Database**, **Upload**, and **Pins**.
+
+![The Add data source dialog.](images/add-data-source.png){width=70%}
+
+## Databases
+
+1. Click **Add data source**, then **Database**.
+2. Pick a connection:
+   - **Managed credentials** lists Snowflake and Databricks connections already set up on your
+     computer or by Workbench.
+   - **Databases** lists the database drivers and data source names (DSNs) installed on your
+     computer.
+3. Fill in what Braids asks for, then click **Test and Add**.
+
+Braids saves your password or token in Positron's secure storage, not in the project. It queries
+the database directly when it needs data.
+
+## Pins from Posit Connect
+
+Pins are datasets saved on Posit Connect.
+
+1. Click **Add data source**, then **Pins**.
+2. If you haven't added a Connect server yet, click **Add a Connect server**. Enter your Connect
+   address and click **Sign in with a browser**, then approve the request in Connect.
+3. Choose your Connect server, find the pin (use **Filter pins**), and add it.
+
+![Adding a Connect server from the Pins view.](images/pins-add-connect-server.png){width=70%}
+
+To add another Connect server later, open the user menu and choose **Connect servers**.
+
+Braids reads the latest version of the pin from Connect each time the data loads. It does not keep
+its own copy.
+
+## Files
+
+To add a file (CSV, Excel, Parquet, and more), click **Upload**, or drag the file onto the page.
+Files up to 100 MiB are supported. Braids keeps a copy of the file in the project's `datastores`
+folder.
+
+If your folder already has data files, Braids may offer to add them. Choose **Keep** or
+**Ignore**.
+
+![A data file found in the project folder, with **Keep** and **Ignore**.](images/detected-data.png){width=80%}

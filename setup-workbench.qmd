@@ -1,0 +1,111 @@
+---
+title: "Braids in Positron on Posit Workbench"
+---
+
+## Requirements
+
+- Positron sessions enabled in Workbench, with a recent Posit Assistant. On older versions,
+  **Open Braids** opens Braids in a separate window, which needs Positron 2026.08.0-109 or later.
+- Users open a single folder on the server. Braids does not work in multi-folder windows.
+- R in sessions. Python is optional.
+- Quarto, for reports.
+- Optional R packages, depending on the features used: `knitr`, `rmarkdown`, `pins`, `rsconnect`,
+  `DBI`, `odbc`, `renv`.
+
+## Turn Braids on {#turn-braids-on}
+
+Braids is behind the experimental features flag. Any of these turns it on:
+
+- **One user:** the user adds `"assistant.experimentalFeatures": true` to Positron's user
+  settings (see the [User Guide, Step 5](user-guide.qmd#turn-on-braids)).
+- **One user, outside Positron:** add `{"features": {"experimentalFeatures": true}}` to
+  `~/.posit/assistant/settings.json` in their home directory on the server.
+- **Everyone:** set an environment variable in the environment of Positron sessions:
+
+  ```sh
+  # A default users can change:
+  POSIT_ASSISTANT_SETTINGS_DEFAULT='{"features":{"experimentalFeatures":true}}'
+  # A setting users cannot change:
+  POSIT_ASSISTANT_SETTINGS_ENFORCED='{"features":{"experimentalFeatures":true}}'
+  ```
+
+  Where to set session environment variables depends on how Workbench is set up; see the
+  Workbench administration guide.
+
+Setting `experimentalFeatures` to `false` in the enforced variable hides the **Open Braids**
+commands and stops project links from opening. It doesn't block every way into Braids, though.
+Positron's own Braids mode, and restoring an open Braids tab, reach the extension without checking
+this flag.
+
+## Sync servers {#sync-servers}
+
+The `braids.syncServers` setting lists the sync servers Braids may use, by URL. When users sign in,
+one server needs no choice, several are offered in a list, and with `"*"` they can type any
+server, with the listed ones suggested. `[]` turns sync and sharing off, and Braids hides their
+UI. When it isn't set, Braids accepts any `https://` address, typed in or from a project link.
+
+It's read from `~/.posit/assistant/settings.json` and the administrator variables, never from a
+project's settings. A change takes effect after the Positron window is reloaded. Set it in the
+environment of Positron sessions:
+
+```sh
+# Pin Braids to your sync server:
+POSIT_ASSISTANT_SETTINGS_ENFORCED='{"braids":{"syncServers":["https://connect.example.com/content/<guid>/"]}}'
+# Turn sync and sharing off:
+POSIT_ASSISTANT_SETTINGS_ENFORCED='{"braids":{"syncServers":[]}}'
+```
+
+To turn Braids on and pin the sync server in one variable, combine them:
+
+```sh
+POSIT_ASSISTANT_SETTINGS_ENFORCED='{"features":{"experimentalFeatures":true},"braids":{"syncServers":["https://connect.example.com/content/<guid>/"]}}'
+```
+
+List each sync server by the address it gives itself, shown under **Server address:** on the
+sync server's home page, with a Copy button. On Posit Connect, that's the content URL ending in
+`/content/<guid>/`, not a custom vanity URL; Braids refuses a sign-in to a server whose
+own address isn't listed. Entries that aren't `https://` addresses are ignored and logged.
+Projects on a server that's no longer allowed stop syncing. Users can still delete them from
+Home, which deletes them only on their computer; the server keeps its copy.
+
+Braids refuses sign-ins and project links for servers that aren't allowed, and stops syncing with
+them. Projects already in a user's home directory stay there. Use the sync server's content URL
+(see [Sync server on Posit Connect](setup-sync-server.qmd#deploy)).
+
+Pinning the sync server is recommended: it stops project links from sending users to a fake sync
+server on the same Connect server.
+
+## Connect servers for pins and publishing
+
+Users add Connect servers themselves from the user menu (**Connect servers**). An administrator
+can also provide one fixed server by setting `CONNECT_SERVER` and `CONNECT_API_KEY` in the
+environment of Positron sessions. Braids lists it first, and users cannot edit or remove it. That
+key is used for every user who gets that environment, so on a shared Workbench server it suits
+only a service account.
+
+## LLM provider
+
+Braids uses the same LLM providers as Posit Assistant. On Workbench, Posit Assistant can use
+Workbench-managed credentials for some providers: for example, the Posit Connect LLM gateway when
+`PWB_CONNECT_MANAGED_CREDENTIAL=true`, and Databricks. To add a provider, control which ones
+users can pick, or use the gateway, see [LLM provider](setup-llm-provider.qmd).
+
+## Joining shared projects {#joining-shared-projects}
+
+A share page's **Open in Positron** button is a `positron://` link, which the user's own browser
+hands to Positron Desktop on their computer, never to their Workbench session. On Workbench, users
+instead copy the URL under **Using Posit Workbench?** on the share page, and paste it into
+**Open Braids Sharing URL…** in the Command Palette. The User Guide covers this in
+[Open a shared project](user-sharing.qmd#join-on-workbench).
+
+Tell your users about this when you roll Braids out on Workbench.
+
+## Differences users will notice
+
+- **Sync sign-in uses a code.** The browser is on the user's computer, not the server, so Braids
+  shows a code to enter in the browser. For a sync server on Connect, the user approves the
+  sign-in in Connect.
+- **Databricks** connections that Workbench manages appear under **Managed credentials**.
+- **Joining a shared project uses the Command Palette.** A share page's **Open in Positron** button
+  opens Positron Desktop from the user's own browser, so on Workbench users join from the Command
+  Palette instead (see [Joining shared projects](#joining-shared-projects)).

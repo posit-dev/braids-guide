@@ -1,0 +1,99 @@
+---
+title: "LLM provider"
+---
+
+Braids needs an LLM (AI model) provider. It uses the same providers as Posit Assistant, so a
+provider set up for Posit Assistant also works in Braids. See Posit Assistant's
+[provider documentation](https://assistant.posit.co/docs/getting-started/providers/) for the
+full list and what each one needs.
+
+## Add a provider
+
+Users can add a provider themselves from Posit Assistant's provider screen (see the
+[User Guide, Step 4](user-guide.qmd#ai-model)). Tell them which provider your organisation uses.
+
+Some providers need no setup by the user:
+
+- An API key in Positron's environment, such as `ANTHROPIC_API_KEY`, is used outside Workbench.
+- On Workbench, Posit Assistant can use Workbench-managed credentials for some providers, such
+  as Amazon Bedrock, Databricks, Snowflake and the Posit Connect LLM gateway.
+
+## Control providers for everyone
+
+Administrators decide which providers and models users can pick with `~/.posit/ai/providers.json`,
+or with these environment variables in Positron's environment:
+
+- `POSIT_AI_PROVIDERS_DEFAULT`: defaults that users can change.
+- `POSIT_AI_PROVIDERS_ENFORCED`: settings users can't change.
+
+For example, to allow only one provider, turn every provider off and that one back on:
+
+```sh
+POSIT_AI_PROVIDERS_ENFORCED='{"version":1,"providers":{"default":{"enabled":false},"anthropic":{"enabled":true}}}'
+```
+
+See Posit Assistant's [providers.json reference](https://assistant.posit.co/docs/reference/providers-config/)
+for every setting.
+
+## Posit Connect LLM gateway {#connect-gateway}
+
+::: {.callout-warning title="Unreleased Connect feature"}
+The Posit Connect LLM gateway is a future Posit Connect feature that hasn't been released yet. These
+steps need a Connect build that includes it, and they may change before it ships.
+:::
+
+The gateway lets users reach an LLM provider through Posit Connect. Connect holds the provider's
+API key, so users never see it, and Connect controls who can use it.
+
+### Set up the gateway on Connect
+
+A Connect administrator does this once:
+
+1. Turn the gateway on in Connect's configuration file, then restart Connect:
+
+   ```ini
+   [Gateway]
+   Enabled = true
+   ```
+
+   Requests from users' own Positron sessions also need `UserTrafficEnabled`, which is on by
+   default.
+
+2. Create an **OAuth integration** with the **Anthropic** template, holding your organisation's
+   Anthropic API key.
+
+3. In the integration's access settings, allow the users or groups who should use it. Connect
+   checks this list on every request from a user's Positron.
+
+Integrations with the **AWS** template (Amazon Bedrock) work only in Positron on Workbench, with
+Connect identity federation (see below).
+
+### Use the gateway from Positron Desktop
+
+Users click **Connect** next to **Posit Connect** on the provider screen, enter the Connect
+server's address, and approve the sign-in in Connect. The models from the gateway's integrations
+then appear in their model list. They never enter an API key.
+
+To pin every user to your Connect server, set `POSIT_CONNECT_URL` in
+Positron's environment. To make the gateway the only provider:
+
+```sh
+POSIT_CONNECT_URL='https://connect.example.com'
+POSIT_AI_PROVIDERS_ENFORCED='{"version":1,"providers":{"default":{"enabled":false},"posit-connect":{"enabled":true}}}'
+```
+
+### Use the gateway from Positron on Workbench
+
+When Workbench is set up with Connect identity federation, Workbench gives Posit Assistant a
+short-lived Connect credential and sets `PWB_CONNECT_MANAGED_CREDENTIAL=true` in sessions. The
+Posit Connect provider then shows as managed by Posit Workbench, and users don't sign in. Amazon
+Bedrock integrations work here too. See the Workbench administration guide for setting up
+identity federation.
+
+Without identity federation, users sign in as on Desktop, entering the code in their own browser.
+
+### Braids on Posit Connect
+
+Braids hosted on Connect uses the gateway through the content item instead. See
+the AI provider settings in
+[Braids on Posit Connect](setup-connect.qmd#environment-variables).

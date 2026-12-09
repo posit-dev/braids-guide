@@ -1,0 +1,121 @@
+---
+title: "Working with Agent Artifacts"
+---
+
+Type a request into the message box, for example *"Show me monthly sales by region as a line
+chart."* Type `@` to point the assistant at a specific data source.
+
+The assistant writes and runs code, then shows charts and tables next to the conversation. Each
+chart or table is an **artifact**.
+
+![A conversation, with the chart it made in the panel on the right.](images/conversation.png)
+
+## Artifact actions
+
+Hover over a chart or table to see its actions:
+
+- **Enlarge** it to see it full size.
+- **Ask about this**, to ask a question about it or change it. See [Ask about this](#ask-about-this).
+- **Continue in a new conversation**, to take it into a fresh conversation. See
+  [Continue in a new conversation](#continue-new-conversation).
+- **Hide** it. See [Hidden artifacts](#hidden).
+- **Favorite** it, which also saves it to the project. See [Favorite artifacts](#favorites).
+
+![A chart's actions: Enlarge, Ask about this, Hide and Favorite.](images/chart-actions.png){width=60%}
+
+## Favorite artifacts {#favorites}
+
+### Keep and build on your results
+
+**Favorite** the results you want to keep. The assistant treats your favorites as the highlights
+of your analysis: it builds on them as you carry on, and gives them prominence when it sums up
+what you found.
+
+Favorites also decide what goes into a report or dashboard. Reports and dashboards include only
+your favorites, so favorite each result you want in one (see
+[Creating Reports and Dashboards](user-reports.qmd)). If nothing is favorited, Braids asks
+whether to include every result instead.
+
+### Use them in Positron {#favorites-saved}
+
+Like reports and dashboards, favorites are saved as files in the project folder, so you can use
+them from Positron's usual view of the project, not only in Braids. Each favorite gets its own
+folder under `artifacts`, named after it. Charts and tables are saved as the code that produced
+them, which you can open and run in Positron. The rendered chart or table remains its preview in
+Braids.
+
+Braids keeps these files up to date. Each time the assistant makes a new version of a favorite,
+its file is replaced with the newest version unless you've edited the file yourself. Braids
+preserves your edits; the version picker then shows **Changed**.
+
+Removing an artifact from your favorites, or deleting the conversation that favorited it,
+removes its saved file only when no other conversation favorites it. A file you've edited
+yourself stays.
+
+## Hidden artifacts {#hidden}
+
+**Hide** results you don't need, such as a dead end or a chart you've replaced. The assistant
+ignores hidden artifacts: it won't build on them or mention them unless you ask about them. A
+hidden artifact stays in the panel as a placeholder. Click **Unhide** to bring it back.
+
+## Ask about this {#ask-about-this}
+
+Use **Ask about this** to point the assistant at one chart or table, for example to ask what it
+shows or to change it.
+
+1. Hover over the artifact and click **Ask about this**.
+
+   ![The Ask about this button on a chart.](images/ask-about-button.png){width=60%}
+
+2. Braids adds the artifact to the message box, with the version you're looking at. Type your
+   question or change, then send it.
+
+   ![The message box, asking about version 1 of a chart.](images/ask-about-composer.png){width=60%}
+
+3. The assistant answers about that artifact. If you asked for a change, it updates the
+   artifact and makes a new version of it.
+
+   ![The assistant has added trend lines to the chart, which is now version 2.](images/ask-about-result.png)
+
+To remove the artifact from your message before you send it, click the **×** next to its name.
+
+## Continue in a new conversation {#continue-new-conversation}
+
+To follow a new line of analysis from a result without crowding the current conversation, click
+**Continue in a new conversation** on the artifact. It's also on the enlarged view of an
+artifact, on reports and dashboards, and on the project page.
+
+Braids opens a new conversation that shows the artifact, with all its versions, and adds it to
+the message box as in [Ask about this](#ask-about-this). Type what you want to do next, and send
+it.
+
+The artifact stays the same in both conversations. A new version made in either one appears in
+both, and collaborators see it once the project syncs.
+
+To start again within a conversation, type `/clear` and send it. Braids opens a new conversation
+that keeps your model settings and every artifact. `/new` starts a blank conversation.
+
+## Versions
+
+When the assistant builds on an artifact, it makes a new version of it instead of a new artifact.
+Versions are numbered **v1**, **v2**, and so on, and the newest is shown.
+
+To see an earlier version, open the version picker under the artifact and choose one. Each
+version is listed with a short note of what changed. If you use **Ask about this** while looking
+at an earlier version, the assistant works from that version.
+
+A favorite's saved file holds the newest version, whichever version you're looking at, unless
+you've edited that file yourself.
+
+![The version picker, listing v1 and v2 of a chart.](images/version-picker.png){width=60%}
+
+## Coming soon
+
+::: {.callout-note title="Planned"}
+This feature is planned. This section will be updated when it arrives.
+:::
+
+### Publish an artifact to Posit Connect
+
+You will be able to publish a single artifact to Posit Connect, as you can a report or dashboard
+today. See [Publishing](user-publishing.qmd).

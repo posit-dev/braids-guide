@@ -1,0 +1,14 @@
+---
+title: "Posit Braids Guides"
+subtitle: "Braids in Positron and on Posit Connect, with a sync server on Posit Connect"
+---
+
+::: {.callout-warning title="Draft"}
+Braids is experimental, and these guides describe it as it works today. Some steps will change.
+:::
+
+- **[User Guide](user-guide.qmd)**: start using Braids from scratch, sign in to your team's sync
+  server, add data, and publish reports.
+- **[Deployment Guide](setup-guide.qmd)**: deploy the sync server on Posit Connect, and set up Braids
+  in Positron on Desktop and on Posit Workbench, with Braids on Posit Connect as an optional
+  extra.

@@ -1,0 +1,116 @@
+---
+title: "Sync server on Posit Connect"
+---
+
+## What it does
+
+The sync server stores Braids projects and lets people share them. Connect handles sign-in:
+anyone who can view the sync server's content item on Connect can use it, find other users, and be
+added to projects. It keeps:
+
+- project history and files, for projects users share, open from a link, or create in Braids
+  while signed in,
+- conversations,
+- who is in each project, and each project's link,
+- each user's name and email from Connect,
+- short-lived sign-in records.
+
+## Before you start
+
+You need:
+
+- The sync server bundle, `braids-sync-server-<version>.tar.gz`.
+- A Posit Connect server that:
+  - can run Python 3.11 or later,
+  - gives content a **persistent content data directory** or a **content database** (the server
+    stores its data there),
+  - lets you add an **OAuth integration** that uses the **Connect** template with the **Visitor
+    API Key** authentication type. A Connect administrator creates this integration.
+- Publisher rights on that Connect server, and a Connect API key.
+- [`rsconnect-python`](https://docs.posit.co/rsconnect-python/), on the machine you deploy from.
+
+## Deploy {#deploy}
+
+```{mermaid}
+flowchart TD
+  A[Deploy the bundle] --> C[Set Access: signed-in users only]
+  C --> D[Associate the Visitor<br>API Key integration]
+  D --> E[Set environment variables]
+  E --> F[Restart the content]
+  F --> G[Open the content URL<br>and check your name shows]
+```
+
+1. **Deploy the bundle.** With `rsconnect-python`:
+
+   ```sh
+   rsconnect deploy bundle braids-sync-server-<version>.tar.gz \
+     --server https://connect.example.com --api-key <your-api-key> \
+     --title "Braids sync server"
+   ```
+
+   The first start may fail, because the integration is not set up yet. The error in the
+   content logs says: "The sync server signs Connect users in through a Connect Visitor API Key
+   integration, and none is associated with this content."
+
+2. **Set who can use it.** In the content's **Access** settings, choose signed-in users or
+   specific users and groups. Everyone who can view the content can use the sync server. The
+   server refuses to start if the content allows anonymous viewers.
+
+3. **Associate the integration.** In the content's **Access** settings, associate a Visitor
+   API Key integration. The server refuses to start without one.
+
+4. **Set environment variables** (optional) in the content's **Vars** settings. See the
+   table below.
+
+5. **Restart** the content and open its URL. The home page should show your name and email.
+
+6. **Point Braids at it.** Set `braids.syncServers` to the address under **Server address:** on
+   the home page, which has a Copy button. It's the content URL
+   (`https://<connect>/content/<guid>/`).
+
+   ![The sync server's home page, with the server address to copy.](images/sync-server-home.png){width=60%}
+
+   Set it for your users (see
+   Sync servers for [Desktop](setup-desktop.qmd#sync-servers) or
+   [Workbench](setup-workbench.qmd#sync-servers)), so Braids fills it in and refuses other
+   servers. Otherwise, give users the content URL to paste into Braids.
+
+To upgrade, deploy the new bundle to the same content item, so users keep the same server
+address. Find the content item's GUID in its **Info** settings, then add `--app-id <guid>` to the
+`rsconnect` command, or upload and deploy the new bundle to that GUID with the API. Read
+[Current limits](#current-limits) before upgrading.
+
+## Storage and processes
+
+- **Default:** SQLite in the content's persistent data directory. SQLite allows only one process,
+  so at startup the server sets the content's **Max processes** to 1 through the Connect API. If
+  Connect refuses, the server stops and asks you to set it yourself.
+- **Content database:** if Connect gives the content a database
+  (`CONNECT_CONTENT_DATABASE_URL`), the server uses PostgreSQL instead, and several processes can
+  run.
+
+## Environment variables
+
+Connect sets `CONNECT_SERVER`, `CONNECT_CONTENT_GUID`, `CONNECT_API_KEY`,
+`CONNECT_SHARED_SECRET`, and either `CONNECT_CONTENT_DATA_DIR` or `CONNECT_CONTENT_DATABASE_URL`
+itself. You can set one more:
+
+| Variable | Default | What it does |
+| ------------------------- | ------------------------- | -------------------------------------------------- |
+| `SYNC_SERVER_BRAIDS_URL` | none | Adds an **Open Braids** link to the server's home page, and an **Open in Browser** button to share pages. It must be an `https://` address. Braids in Positron has no web address, so leave this unset unless you also host Braids on the web. Share pages always offer **Open in Positron**. |
+
+You can also pass it at deploy time with `-E`, for example
+`-E SYNC_SERVER_BRAIDS_URL=https://braids.example.com/`.
+
+## Current limits {#current-limits}
+
+Be aware of these before rolling the server out:
+
+- **Finding people follows Connect.** People search shows only the users, and emails, that
+  Connect lets each person see.
+- **Usage limits are generous and fixed.** 512 MiB per file, 20 GiB of files and 500 members per
+  project, 5,000 owned projects per person, 1,200 requests a minute per person. They can't be
+  changed. Conversation storage isn't limited yet; configurable limits for each of these is planned.
+- **Upgrades update the database, and there are no backup tools.** When a new version starts, it
+  updates the database's layout before serving and logs each step in the content's logs. Once
+  updated, the database can't be used by an older version, which refuses to start.

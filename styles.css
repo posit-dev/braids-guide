@@ -1,0 +1,20 @@
+/* Braids mark and title on one line, as in the Braids sign-in dialog and sync server pages. */
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sidebar-header .sidebar-logo {
+  width: 2.25rem;
+  height: 2.25rem;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-header .sidebar-title {
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}

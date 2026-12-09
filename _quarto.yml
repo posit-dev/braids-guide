@@ -1,0 +1,55 @@
+project:
+  type: website
+
+website:
+  title: "Posit Braids Guides"
+  favicon: images/braids.svg
+  sidebar:
+    style: docked
+    logo: images/braids.svg
+    logo-alt: ""
+    title: "Braids"
+    contents:
+      - index.qmd
+      - section: "User Guide"
+        href: user-guide.qmd
+        contents:
+          - text: "Getting Started"
+            href: user-guide.qmd
+          - text: "Loading Data"
+            href: user-data.qmd
+          - text: "Working with Agent Artifacts"
+            href: user-artifacts.qmd
+          - text: "Creating Reports and Dashboards"
+            href: user-reports.qmd
+          - text: "Publishing"
+            href: user-publishing.qmd
+          - text: "Project Sharing and Collaboration"
+            href: user-sharing.qmd
+          - text: "Project Management"
+            href: user-projects.qmd
+      - section: "Deployment Guide"
+        href: setup-guide.qmd
+        contents:
+          - text: "Overview"
+            href: setup-guide.qmd
+          - text: "Sync server on Connect"
+            href: setup-sync-server.qmd
+          - text: "LLM provider"
+            href: setup-llm-provider.qmd
+          - text: "Positron Desktop"
+            href: setup-desktop.qmd
+          - text: "Positron on Workbench"
+            href: setup-workbench.qmd
+          - text: "---"
+          - text: "Optional extra: Braids on Connect"
+            href: setup-connect.qmd
+
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    date: last-modified
+    css: styles.css
+    mermaid:
+      theme: neutral

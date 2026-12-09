@@ -1,0 +1,92 @@
+---
+title: "Braids in Positron Desktop"
+---
+
+## Requirements
+
+- A daily build of Positron. **Open Braids** opens Braids in a separate window, which needs
+  Positron 2026.08.0-109 or later.
+- A dev build of Posit Assistant.
+- R. Python is optional.
+- Quarto, for reports.
+- Optional R packages, depending on the features used: `knitr`, `rmarkdown`, `pins`, `rsconnect`,
+  `DBI`, `odbc`, `renv`.
+
+## What users do themselves {#user-steps}
+
+On Desktop, each user installs and updates Positron and Posit Assistant on their own computer.
+Tell them to follow the [User Guide](user-guide.qmd), which covers:
+
+- switching Positron to daily builds ([Step 1](user-guide.qmd#daily-builds)), with the
+  `update.positron.channel` setting set to `dailies`;
+- installing the Posit Assistant dev build with `/dev-update`, after Braids is turned on
+  ([Step 6](user-guide.qmd#dev-build)).
+
+Both change often. Users install a new Positron build with **Restart to Update**, and a new Posit
+Assistant build by running `/dev-update` again.
+
+## Turn Braids on
+
+Braids is behind the experimental features flag. Any of these turns it on:
+
+- **One user:** the user adds `"assistant.experimentalFeatures": true` to Positron's user
+  settings (see the [User Guide, Step 5](user-guide.qmd#turn-on-braids)).
+- **One user, outside Positron:** add `{"features": {"experimentalFeatures": true}}` to
+  `~/.posit/assistant/settings.json`.
+- **Many users:** set an environment variable before Positron starts:
+
+  ```sh
+  # A default users can change:
+  POSIT_ASSISTANT_SETTINGS_DEFAULT='{"features":{"experimentalFeatures":true}}'
+  # A setting users cannot change:
+  POSIT_ASSISTANT_SETTINGS_ENFORCED='{"features":{"experimentalFeatures":true}}'
+  ```
+
+Setting `experimentalFeatures` to `false` in the enforced variable hides the **Open Braids**
+commands and stops project links from opening. It doesn't block every way into Braids, though.
+Positron's own Braids mode, and restoring an open Braids tab, reach the extension without checking
+this flag.
+
+## Sync servers {#sync-servers}
+
+The `braids.syncServers` setting lists the sync servers Braids may use, by URL. When users sign in,
+one server needs no choice, several are offered in a list, and with `"*"` they can type any
+server, with the listed ones suggested. `[]`
+turns sync and sharing off, and Braids hides their UI. When it isn't set, Braids accepts any
+`https://` address, typed in or from a project link.
+
+It's read from `~/.posit/assistant/settings.json` and the administrator variables, never from a
+project's settings. A change takes effect after the Positron window is reloaded:
+
+```sh
+# Pin Braids to your sync server:
+POSIT_ASSISTANT_SETTINGS_ENFORCED='{"braids":{"syncServers":["https://connect.example.com/content/<guid>/"]}}'
+# Turn sync and sharing off:
+POSIT_ASSISTANT_SETTINGS_ENFORCED='{"braids":{"syncServers":[]}}'
+```
+
+List each sync server by the address it gives itself, shown under **Server address:** on the
+sync server's home page, with a Copy button. On Posit Connect, that's the content URL ending in
+`/content/<guid>/`, not a custom vanity URL; Braids refuses a sign-in to a server whose
+own address isn't listed. Entries that aren't `https://` addresses are ignored and logged.
+Projects on a server that's no longer allowed stop syncing. Users can still delete them from
+Home, which deletes them only on their computer; the server keeps its copy.
+
+Braids refuses sign-ins and project links for servers that aren't allowed, and stops syncing with
+them. Projects already on the computer stay there. Use the sync server's content URL (see
+[Sync server on Posit Connect](setup-sync-server.qmd#deploy)).
+
+Pinning the sync server is recommended: it stops project links from sending users to a fake sync
+server on the same Connect server.
+
+## Connect servers for pins and publishing
+
+Users add Connect servers themselves from the user menu (**Connect servers**). An administrator
+can also provide one fixed server by setting `CONNECT_SERVER` and `CONNECT_API_KEY` in Positron's
+environment. Braids lists it first, and users cannot edit or remove it. That key is used for every
+user of that environment, so this suits single-user setups or service accounts.
+
+## LLM provider
+
+Braids uses the same LLM providers as Posit Assistant. To add one, control which ones users can
+pick, or use the Posit Connect LLM gateway, see [LLM provider](setup-llm-provider.qmd).

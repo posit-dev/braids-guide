@@ -1,0 +1,148 @@
+---
+title: "Project Sharing and Collaboration"
+---
+
+## Sign in to your team's sync server
+
+A Braids sync server lets you share projects with colleagues. Someone in your organisation needs
+to [set one up](setup-sync-server.qmd) first.
+
+Your administrator may have already set Braids up with your sync server's address. If not, ask
+them for it. On Posit Connect, the address looks like
+`https://connect.example.com/content/1234abcd-…/`.
+
+::: {.callout-note}
+If there's no **Add account…** in the user menu, your administrator has turned off sync and
+sharing in Braids.
+:::
+
+1. Click the user menu at the top right of Braids.
+2. Choose **Add account…**.
+3. What you see depends on how your administrator set up Braids:
+   - **One sync server:** the dialog goes straight to the sign-in buttons.
+   - **Several sync servers:** choose yours from the list.
+   - **No sync server set up:** enter the address in **Server URL**, or paste it.
+4. Click **Sign in via browser**, or **Use a code instead** if the browser doesn't open.
+5. If Braids shows **"Approve the sign-in in Posit Connect."**, click **Open Connect in
+   browser**, sign in to Connect if asked, and approve.
+6. Back in Braids, you are now signed in. Your name appears in the user menu.
+
+![The Sign in dialog when your administrator has set up one sync server.](images/sync-sign-in.png){width=70%}
+
+::: {.callout-important}
+- **Each account has its own history.** Projects and conversations from before you signed in
+  are kept, and come back when you switch accounts from the user menu.
+- **Sharing a project copies it to the sync server**, with its conversations, data and results.
+  Projects you create while signed in, or open from a link, sync automatically.
+:::
+
+## Share a project
+
+1. Open the project in Braids.
+2. Click the **share pill** at the top of the page to open **Share project**.
+3. If Braids says the project isn't synchronised yet, click **Share project** to copy it to the
+   sync server.
+4. Under **Add people by name or email**, type at least two letters of a colleague's name or
+   email, then pick them from the list. They're added as an **Editor**. If they don't appear,
+   type their full email address and press Enter. They're shown as **Invited**, and join the
+   project when they next sign in to the sync server.
+5. To send a link instead, click **Copy link** and send it to them.
+
+**General access** decides what the link does:
+
+- **Restricted**: only people you've added can open the project with the link.
+- **Anyone in the organisation with the link**: anyone in the project owner's organisation can
+  open and join the project with the link. On a sync server on Posit Connect, that's everyone
+  who can use the sync server.
+- **Anyone with the link**: anyone who can sign in to the sync server can open and join the
+  project with the link. It isn't offered on Posit Connect, or where an administrator keeps
+  projects inside their organisation.
+
+Braids shows only the choices your sync server offers.
+
+Everyone in the project, not just you, can add people, remove editors, and change general access.
+To take someone out, click the **X** next to their name.
+
+![The Share project panel, with an owner, an editor, the General access choices and Copy link.](images/share-panel.png){width=50%}
+
+## Open a shared project {#open-shared-project}
+
+::: {.callout-important title="On Posit Workbench, join from the Command Palette" #join-on-workbench}
+On Workbench, join a project from the Command Palette:
+
+1. Open the project's share page in your browser and **Copy** the URL under **Using Posit Workbench?**.
+2. In Positron on Workbench, open the Command Palette: **Ctrl/Cmd+Shift+P**.
+3. Run **Open Braids Sharing URL**, paste the URL, and press Enter.
+4. Skip to Step 5 below.
+:::
+
+When a colleague sends you a project link:
+
+1. Open the link in your browser. If asked, sign in to Connect.
+
+   ![The sync server's share page.](images/open-link-share-page.png){width=60%}
+
+2. Click **Open in Positron**. Positron needs a folder open in its window.
+
+3. Your browser asks whether to open Positron. Click **Allow**, or **Always Allow** to skip this
+   question next time.
+
+   ![The browser asks to open Positron.](images/open-link-browser-prompt.png){width=50%}
+
+4. Positron asks whether Posit Assistant may open the link. Click **Open**. Check **Do not ask me
+   again for this extension** to skip this question next time.
+
+   ![Positron asks before Posit Assistant opens the link.](images/open-link-positron-prompt.png){width=50%}
+
+5. If Braids asks you to sign in, check the server address shown, click **Sign in**, and follow
+   the steps above. If you're signed in to a different account on that server, Braids offers
+   to switch to it.
+6. If you're not in the project yet, Braids asks **"Join *project name*?"**. Click **Join**.
+
+   ![Braids asks before you join a project.](images/open-link-join.png){width=50%}
+
+7. Braids downloads a copy of the project and opens it in a new Positron window. The window you
+   started in stays as it was. If Braids opened a tab there for the link, the tab closes.
+8. The new window opens in **Restricted Mode**, because Positron hasn't been told to trust the
+   project's folder yet. Click **Manage** in the banner at the top, then click **Trust**.
+
+   ![The new window in Restricted Mode.](images/open-link-restricted-mode.png)
+
+   ![Positron's Workspace Trust page, with the Trust button.](images/workspace-trust.png)
+
+9. Braids opens on the project. If it doesn't, open the Command Palette and run **Open Braids**.
+
+   ![The shared project open in Braids.](images/open-link-project.png){width=70%}
+
+If you already have a copy of the project, Braids opens that copy. Copies go in the `Braids`
+folder in your home folder, `~/Braids`, where you can open and browse them like any other folder.
+To put them somewhere else, add a folder to `~/.posit/assistant/settings.json`, then reopen
+Braids:
+
+```json
+{ "braids": { "workspacesFolder": "~/Projects/Braids" } }
+```
+
+### Joining from inside Positron
+
+If you have a sharing URL but can't use the share page's buttons, open the Command Palette, run
+**Open Braids Sharing URL**, and paste it. This is how you join on Workbench.
+
+![Pasting a sharing URL into Open Braids Sharing URL… in Positron.](images/positron-sharing-url.png){width=70%}
+
+Once Braids' **Home** screen is available in Positron, you can also join, download and leave
+shared projects there; see [Project Management](user-projects.qmd).
+
+## Working together
+
+In a shared project:
+
+- The **share pill** at the top shows other people currently active in the project.
+- Above the message box, Braids shows who is typing and active in the conversation.
+- Each message shows who sent it and when.
+- Everyone sees everyone's conversations, including the AI's answers and the results of code it
+  ran.
+
+Click the share pill to see when the project last synced, and to manage sharing.
+
+![Several collaborators working together in a project.](images/presence.png)

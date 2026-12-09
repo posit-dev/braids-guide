@@ -1,0 +1,186 @@
+---
+title: "Braids on Posit Connect"
+---
+
+::: {.callout-note title="Optional extra"}
+Braids on Connect is an optional extra, alongside Braids in Positron on Desktop and on Posit
+Workbench. Like the rest of Braids, it's experimental.
+:::
+
+## What it is
+
+Braids can run as a content item on Posit Connect. People open it in their web browser, sign in
+with their Connect account, and use Braids without installing Positron. R, Python, and Quarto
+run on the Connect server, inside the Braids content item.
+
+- **Each person gets their own Braids server.** Braids on Connect is a Python app that starts a
+  separate Braids server for each person, with its own home folder in the content's data
+  directory. Each server is sandboxed, so one person's R and Python code can't read anyone else's
+  projects, conversations or sign-ins.
+- **People sign in with Connect.** They're signed in automatically when they open Braids, and sync,
+  publishing and the Connect LLM gateway all act as them.
+- **People sign in to the sync server**, which must be on the same Connect server.
+
+## Before you start
+
+You need:
+
+- A Posit Connect server with:
+  - Python content, on Linux with Landlock turned on in the kernel. Braids uses Landlock to keep
+    each person's server apart. Linux 6.12 or later is best (see
+    [Current limits](#current-limits)).
+  - a **persistent content data directory** for content,
+  - R 4.6 under `/opt/R`, Python 3.14 under `/opt/python`, and Quarto under `/opt/quarto`. Other
+    versions or locations work if you set the paths as content environment variables (see
+    [Environment variables](#environment-variables)).
+- The [sync server](setup-sync-server.qmd), deployed on the **same** Connect server.
+- An **OAuth integration** that uses the Connect template with the **Visitor API Key**
+  authentication type. The **Viewer** role is enough. A Connect administrator creates this.
+- For the Connect LLM gateway, the gateway's **Anthropic** integration (see
+  [LLM provider](setup-llm-provider.qmd#connect-gateway)).
+- The Braids bundle, `braids-connect-<version>.tar.gz`.
+- Publisher rights on that Connect server, and a Connect API key.
+- [`rsconnect-python`](https://docs.posit.co/rsconnect-python/), on the machine you deploy from.
+
+## Deploy
+
+```{mermaid}
+flowchart TD
+  B[Deploy the bundle] --> C[Set Access: signed-in users only]
+  C --> D[Associate the Visitor API Key<br>and gateway integrations]
+  D --> E[Set environment variables]
+  E --> F[Set Max processes to 1]
+  F --> G[Restart the content]
+  G --> H[Open the content URL<br>and check you're signed in]
+```
+
+1. **Deploy the bundle.** With `rsconnect-python`:
+
+   ```sh
+   rsconnect deploy bundle braids-connect-<version>.tar.gz \
+     --server https://connect.example.com --api-key <your-api-key> \
+     --title "Braids"
+   ```
+
+2. **Set who can use it.** In the content's **Access** settings, choose signed-in users or
+   specific users and groups. Braids refuses to start if the content allows anonymous viewers,
+   and shows a page saying so.
+
+3. **Associate the integrations.** In the content's **Access** settings, associate exactly one
+   Visitor API Key integration. Without it, Braids can't sign people in or use the LLM gateway.
+   To use the gateway, associate its Anthropic integration too.
+
+4. **Set environment variables** in the content's **Vars** settings. See the table below. At a
+   minimum, set the two sign-in variables and an AI provider.
+
+5. **Set Max processes to 1** in the content's **Runtime** settings. Each process has its own
+   limit on how many people it serves, and with one process that limit is the real one.
+
+6. **Restart** the content and open its URL. You should be signed in with your Connect account.
+
+7. **Optional: link the sync server to Braids.** Set `SYNC_SERVER_BRAIDS_URL` on the sync server
+   to this content's URL. Project links then offer **Open in Browser** (see
+   [Sync server environment variables](setup-sync-server.qmd#environment-variables)).
+
+On first start, Braids installs R and Python packages in the background (see
+[Packages](#packages)). Until that finishes, some packages may be missing.
+
+To upgrade, deploy the new bundle to the same content item, so people keep the same address.
+Find the content item's GUID in its **Info** settings, then add `--app-id <guid>` to the
+`rsconnect` command. Content settings and environment variables stay as they are.
+
+## Content settings
+
+| Setting | Value | Why |
+| ------------------------- | ----------------------------------- | ---------------------------------------- |
+| Access | Signed-in users, or chosen users and groups | Braids refuses to start if anonymous viewers are allowed. |
+| Integrations | Exactly one Visitor API Key integration, and the gateway's Anthropic integration if you use it | Signs people in, and lets each person's Braids server sync, publish and use the gateway as them. |
+| Persistent data directory | On | Keeps each person's home folder, projects and conversations, and the shared packages, across restarts. Without the required data-root configuration, the default supervisor refuses to serve viewers. |
+| Max processes | 1 | Each process has its own limit on how many people it serves, and a person's second browser tab must reach the process that holds their folder. |
+
+Braids reads the Access setting when it starts. After changing it, restart the content.
+
+## Environment variables
+
+Connect sets `CONNECT_SERVER`, `CONNECT_CONTENT_GUID`, `CONNECT_API_KEY`,
+`CONNECT_SHARED_SECRET`, and `CONNECT_CONTENT_DATA_DIR` itself. Braids keeps the content's
+Connect API key out of each person's server.
+
+**Sign-in (required)**
+
+| Variable | Value | What it does |
+| ------------------------------ | ------------------------------ | ---------------------------------------- |
+| `POSIT_ASSISTANT_AUTH_MODE` | `sync-server` | Signs people in through the sync server. |
+| `POSIT_ASSISTANT_AUTH_SYNC_ISSUERS` | The sync server's content URL | Which sync server to use. Separate several with commas. With one, people are sent straight to it. |
+
+**AI provider (pick one)**
+
+- **The Connect LLM gateway:** associate the gateway's Anthropic integration with the content
+  item, and set:
+
+  | Variable | Value |
+  | -------- | ----- |
+  | `EXPERIMENTAL_FEATURES` | `true` |
+  | `POSIT_CONNECT_URL` | The Connect server's address, for example `https://connect.example.com` |
+  | `POSIT_AI_PROVIDERS_ENFORCED` | `{"version":1,"providers":{"default":{"enabled":false},"posit-connect":{"enabled":true}}}` |
+  | `PA_PROVIDER` | `posit-connect` |
+
+  Each person uses the gateway as themselves, and Connect records their use under their own
+  name. The enforced setting turns off every other provider, including ones people add
+  themselves.
+- **An API key:** set `ANTHROPIC_API_KEY`. Everyone uses this key, so Connect can't tell their use
+  apart.
+
+**Capacity (optional)**
+
+| Variable | Default | What it does |
+| ------------------------- | ------------------------- | -------------------------------------------------- |
+| `POSIT_ASSISTANT_MAX_VIEWERS` | `10` | How many people's servers Braids keeps at once. When every place has an open connection, a new person sees a capacity page, and the log shows a warning. |
+| `POSIT_ASSISTANT_VIEWER_IDLE_SECONDS` | `3600` | How long a person's server stays after its last connection closes. It can stop earlier to make room for another person. Their files stay for the next visit. |
+
+An open browser tab holds a connection, even if the person isn't using it, and prevents idle
+retirement. Parked tabs from ten different people can fill the default pool; several tabs from
+one person use one server. These settings do not limit each person's CPU or memory use.
+
+**Paths (optional)**
+
+Set these as content environment variables. Paths set in the server's shell startup files don't
+reach each person's Braids server.
+
+| Variable | Default | What it does |
+| ------------------------- | ------------------------- | -------------------------------------------------- |
+| `R_PATH` | Newest R 4.6 under `/opt/R` | The `Rscript` to use. Connect doesn't put R on the path for Braids, and Braids on Connect has no built-in R, so startup fails if it can't run R. |
+| `PYTHON_PATH` | Newest Python 3.14 under `/opt/python` | The Python to use. |
+| `QUARTO_PATH` | Quarto on the path, else the newest under `/opt/quarto` | The Quarto to use. |
+
+Each person's server can read everything under `/opt` except Connect's own folder,
+`/opt/rstudio-connect`. Software added to `/opt` after Braids starts is available after a
+restart.
+
+## Packages
+
+On first start, Braids installs these once into shared libraries in the content data directory,
+once per R or Python version:
+
+- **R:** `rmarkdown`, `knitr`, `shiny`, `bslib`, `tidyverse`, `odbc`, `DBI`, `httr2`, `pins`,
+  `arrow`, from Posit Package Manager's binaries.
+- **Python:** `shiny`, Quarto's Jupyter packages, and `pip`, using Connect's `uv`.
+
+A separate step installs them, in the background. Each person's server can use the shared
+libraries but not change them. Other packages people install go into their own library, in their
+own home folder, and only they can use them. Install anything everyone needs on the Connect
+server.
+
+## Current limits
+
+- **Preview ports are reachable by other viewers' code.** The preview processes inherit their
+  viewer's filesystem sandbox, but the underlying ports listen on loopback without authentication.
+  Landlock here does not restrict network connections, so one person's code could connect to
+  another person's preview.
+- **Braids serves 10 people at once by default** (see `POSIT_ASSISTANT_MAX_VIEWERS`).
+- **Access changes need a restart.** Braids reads the Access setting when it starts.
+- **Gateway models need the publisher role.** Braids finds the Connect LLM gateway's models by
+  listing Connect's integrations as the person using it, which Connect allows only for
+  publishers and administrators. People with the viewer role see no gateway models. They can add
+  another AI provider only if the administrator allows it; the gateway-only enforced setting
+  shown here disables that option.

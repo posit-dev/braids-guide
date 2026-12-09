@@ -1,0 +1,129 @@
+---
+title: "Creating Reports and Dashboards"
+---
+
+Braids can turn the results of a conversation into a **report** or a **dashboard**:
+
+- A **report** is a Quarto document: a written account of your analysis, with its charts and
+  tables.
+- A **dashboard** is an interactive Shiny app in R or Python, with controls for filtering and exploring the
+  data.
+
+Each conversation can have several named reports and dashboards. Each document has its own tile
+in the panel next to the conversation. The **New report** and **New dashboard** tiles let you
+create another.
+
+## What goes in
+
+Reports and dashboards are built from the results you've favorited (see
+[Favorite artifacts](user-artifacts.qmd#favorites)). Favorite each chart or
+table you want included before you create one. Hidden results are left out.
+
+If nothing is favorited, Braids asks whether to include every result from the conversation.
+Click **Continue** to go ahead, or cancel and favorite the results you want first.
+
+## Create a report or dashboard
+
+1. In a conversation, click the **New report** or **New dashboard** tile, then **Create report** or
+   **Create dashboard**. You can also type `/report` or `/dashboard` and send it.
+2. If you haven't favorited anything, Braids asks whether to include all results. Click
+   **Continue**.
+3. The assistant writes the report or dashboard and shows a live preview.
+
+![The New report and New dashboard tiles, with the button to create a report.](images/live-document-create.png){width=60%}
+
+To say what you want, add it after the command, for example
+`/report a one-page summary for the sales team`.
+
+If the conversation already has a report, `/report` on its own opens the newest one; `/dashboard`
+does the same for dashboards. To create another, use the **New** tile or explicitly ask for a new
+document, for example `/report create a new report for the finance team`.
+
+The assistant gives each document a name and its own folder. For example, a report named
+`monthly-sales` lives in `reports/monthly-sales/`, and a dashboard lives under `dashboards/`.
+A dashboard uses the conversation's language by default, but you can ask for R or Python.
+
+A saved version can exist even if its preview fails. Check the preview before sharing or
+publishing; if it shows an error, ask the assistant to fix it.
+
+![A live report preview next to the conversation.](images/report-preview.png)
+
+![A dashboard, enlarged. Its controls filter the chart and tables.](images/dashboard-preview.png)
+
+## Change a report or dashboard
+
+Ask for changes in the conversation, in plain language, for example *"Add a summary paragraph at
+the top"* or *"Add a slider to filter by weight."* The assistant updates the report or dashboard,
+and the preview refreshes.
+
+To work on a report or dashboard in a fresh conversation, click **Continue in a new
+conversation** (see [Continue in a new conversation](user-artifacts.qmd#continue-new-conversation)).
+Both conversations then show the same report or dashboard, and changes made in either appear in
+both.
+
+### Edit a report yourself
+
+To make your own changes to a report, click **Edit**. The preview is replaced by the report's
+Quarto source, which you can edit directly.
+
+![Editing a report's source. Done saves the change as a new version.](images/report-edit.png){width=60%}
+
+- Click **Done** to save your changes as a new version and return to the preview.
+- Press **Ctrl+S** (Windows, Linux) or **Cmd+S** (Mac) to save a new version and keep editing.
+- Click **Cancel** to close the editor without saving.
+
+While you're editing, you can't switch versions, publish or discard the report. The assistant is
+told about your saved changes, and works from them the next time you ask for a change.
+
+If the file no longer matches a saved version, **Edit** is unavailable. Restore a saved version
+first, or open the file in Positron to keep working on your own edits.
+
+If your administrator has selected Quarto 2 previews, **Edit** opens Quarto 2's editor in the
+preview instead. Its controls differ from the source editor described here.
+
+Dashboards don't have an **Edit** button. Ask the assistant for changes instead.
+
+Save before switching conversations, returning to the project page, or reloading Braids.
+Those actions do not ask whether to keep unsaved source edits.
+
+## Versions
+
+Each saved change to a document, whether the assistant made it or you saved it from the
+editor, is saved as a new version: **v1**, **v2**, and so on.
+
+To go back to an earlier version, open the version picker and choose it. Braids restores that
+version: the preview shows it, and the assistant works from it the next time you ask for a
+change. You can restore any version, including the newest one, at any time.
+
+![The version picker for a report, listing v1, v2 and v3.](images/report-versions.png){width=60%}
+
+**Publish** publishes the version you're looking at. To publish an earlier version, restore it
+first. See [Publishing](user-publishing.qmd).
+
+If the version picker shows **Changed**, the report's file has been edited outside Braids and no
+longer matches any saved version.
+
+## Discard a report or dashboard
+
+To start again, click **Discard**, then confirm.
+
+![The confirmation shown before a report is discarded.](images/report-discard.png){width=60%}
+
+Discarding removes the document from this conversation. If another conversation uses the same
+document, it keeps the document, its files, preview, and versions.
+
+When the last conversation discards it, Braids deletes its tracked files and generated report
+output. Other files you placed in its folder stay. Its tile disappears, and you can use a **New**
+tile to create another document.
+
+The saved history stays. To bring a document back, ask the assistant to restore the named
+document; it can continue with its existing history. There is no Undo button on the removed tile.
+Copies you've already published to Posit Connect are not affected.
+
+If you've edited the file since its last saved version, Braids warns you that those edits will
+be lost too.
+
+Deleting the last conversation using a document also cleans up its tracked files, but leaves
+files containing unsaved or unversioned edits.
+
+To share a report or dashboard, see [Publishing](user-publishing.qmd).
