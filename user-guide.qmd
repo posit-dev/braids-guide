@@ -162,8 +162,8 @@ Braids works the same way in Positron on Posit Workbench, with a few differences
 - **Joining a shared project** uses the Command Palette. Copy the URL under **Using Posit Workbench?** on
   the share page, then run **Open Braids Sharing URL…** from the Command Palette and paste it. See
   [Join from the Command Palette](user-sharing.qmd#join-on-workbench).
-- **Databricks** or **Snowflake** may already be listed under **Managed credentials** if Workbench manages your
-  Databricks login.
+- **Databricks** or **Snowflake** may already be listed under **Managed credentials** if Workbench
+  manages your Databricks or Snowflake login.
 
 ## Troubleshooting
 

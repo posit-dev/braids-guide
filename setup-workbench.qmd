@@ -138,7 +138,8 @@ Tell your users about this when you roll Braids out on Workbench.
 - **Sync sign-in is automatic with identity federation.** Otherwise, Braids signs in to Connect
   through Workbench, or shows a code to enter in the browser, because the browser is on the user's
   computer, not the server. The user approves the sign-in in Connect.
-- **Databricks** connections that Workbench manages appear under **Managed credentials**.
+- **Databricks and Snowflake** connections that Workbench manages appear under **Managed
+  credentials**.
 - **Joining a shared project uses the Command Palette.** A share page's **Open in Positron** button
   opens Positron Desktop from the user's own browser, so on Workbench users join from the Command
   Palette instead (see [Joining shared projects](#joining-shared-projects)).
