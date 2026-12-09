@@ -132,14 +132,3 @@ A favorite's saved file holds the newest version, whichever version you're looki
 you've edited that file yourself.
 
 ![The version picker, listing v1 and v2 of a chart.](images/version-picker.png){width=60%}
-
-## Coming soon
-
-::: {.callout-note title="Planned"}
-This feature is planned. This section will be updated when it arrives.
-:::
-
-### Publish an artifact to Posit Connect
-
-You will be able to publish a single artifact to Posit Connect, as you can a report or dashboard
-today. See [Publishing](user-publishing.qmd).
