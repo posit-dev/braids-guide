@@ -39,11 +39,11 @@ website:
             href: setup-desktop.qmd
           - text: "Positron on Workbench"
             href: setup-workbench.qmd
+          - text: "Sync server on Connect"
+            href: setup-sync-server.qmd
           - text: "---"
           - text: "Optional extra: Braids on Connect"
             href: setup-connect.qmd
-          - text: "Sync server on Connect"
-            href: setup-sync-server.qmd
 
 format:
   html:
