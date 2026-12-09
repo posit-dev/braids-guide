@@ -13,6 +13,13 @@ title: "Braids in Positron on Posit Workbench"
   needs as users add data, and the assistant installs what its code needs, from the repository
   sessions are set up with. Users who can't write to the site library get a personal library.
 
+::: {.callout-note}
+## The rest of this page is optional
+Once Workbench meets these requirements, most users can set up Braids themselves by following
+the [User Guide](user-guide.qmd). The settings below are for administrators who want to change
+the defaults for their users.
+:::
+
 ## Turn Braids on {#turn-braids-on}
 
 Braids is off by default. Any of these turns it on:
