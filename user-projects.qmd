@@ -2,66 +2,53 @@
 title: "Project Management"
 ---
 
-::: {.callout-warning title="Not yet available in Positron"}
-This page describes Braids' **Home** screen, which is in active development and Positron does not show yet. Until it does, see
-[Open a shared project](user-sharing.qmd#open-shared-project).
-:::
+The **Braids** view in Positron's activity bar lists your Braids projects under **Projects**.
+Click a project to open it in its own Braids window.
 
-Braids' **Home** screen lists your projects as cards. Each card shows the project's name and how
-many data sources, chats and artifacts it has. On a shared project it also shows your role, for
-example **Editor**. Click a card to open the project.
+![The Braids view, listing projects.](images/braids-view.png){width=40%}
 
-![Braids' Home screen, with a card for each project.](images/home.png)
+Each project is marked:
+
+- **not shared**: a project on this computer that isn't on a sync server.
+- **shared**: a project on your sync server, with a copy on this computer.
+- **not downloaded**: a shared project you're in, with no copy on this computer yet. Click it, and
+  Braids downloads a copy into `~/Braids`, then opens it.
+
+The list is your current account's. To see another account's projects, click the account button
+at the top of **Projects** and choose the account, or **Sign In…** to add one. The list refreshes
+when you come back to Positron; click **Refresh** to update it yourself.
 
 ## Add a project
 
-Click **Add workspace** and choose:
+The buttons at the top of **Projects** add a project:
 
-- **New Workspace** to start an empty project.
-- **Open Folder as Workspace…** to use a folder that's already on your computer.
-- **From Sharing URL…** to join a project someone shared with you. This choice appears only when
-  you're [signed in to a sync server](user-sharing.qmd#sign-in-to-your-teams-sync-server). Paste
-  the sharing URL and click **Next**. Braids then asks whether to join, as it does for a link.
+- **+** creates an empty project in `~/Braids` and opens it. If you're signed in to a sync server,
+  the project syncs to it once it opens.
+- The folder button opens a folder you already have as a project. The folder stays where it is.
 
-::: {layout-ncol=2}
-![From Sharing URL… in the Add workspace menu.](images/home-from-sharing-url-menu.png)
+To join a project someone shared with you, open its link (see
+[Open a shared project](user-sharing.qmd#open-shared-project)).
 
-![Pasting a sharing URL.](images/home-from-sharing-url.png)
-:::
+## Rename a project
 
-## Shared projects that aren't on your computer
+Open the project, then click the pencil next to its name at the top of the project page.
 
-When you're signed in, Home also lists the shared projects you're in but don't have a copy of yet.
-They appear as cards with a dashed border, marked **"Editor · Not on this machine"**. Click one,
-and Braids shows **"Preparing project…"** while it downloads a copy, then opens it.
+## Remove a project
 
-::: {layout-ncol=2}
-![A shared project that isn't on this computer yet.](images/not-on-this-machine.png)
+Hover over a project and click **×**. Braids says what will happen and asks before it removes
+anything:
 
-![Preparing the project after you click it.](images/preparing-project.png)
-:::
+- **A project in `~/Braids`:** **Delete Project** deletes its files and conversations from this
+  computer. If it's shared and you're an editor, you also leave the project. If you're its owner,
+  Braids also deletes it from the sync server.
+- **A folder you opened as a project:** the folder and its files stay. If it's not shared,
+  **Remove from List** takes it off the list. If it's shared, you **Leave Project**, or, as the
+  owner, **Delete Project** from the sync server; the files on this computer then stop syncing.
+- **A shared project that isn't downloaded:** **Leave Project**, or, as the owner,
+  **Delete Project** from the sync server.
 
-## Rename or remove a project
+When you leave a project, you lose access until someone adds you again or sends you a link that
+lets you in. When an owner deletes a shared project, copies already on other people's computers
+stay, but stop syncing.
 
-Open a card's menu and choose **Rename** to change the project's name.
-
-What removing a project does depends on the project:
-
-- **A folder you opened as a workspace:** choose **Remove from list**. The folder and its files
-  stay on your computer.
-- **A project Braids created:** choose **Delete**. Braids deletes its files and conversations from
-  your computer.
-- **A shared project you have a copy of:** choose **Delete**. If you're an editor, Braids deletes
-  your copy and you leave the project. If you're the owner, it deletes your copy and the project
-  on the sharing service.
-- **A shared project that isn't on your computer:** choose **Leave project** if you're an editor.
-  If you're the owner, choose **Delete project**, which deletes it from the sharing service.
-
-Braids asks before it removes anything. When an owner deletes a shared project, copies already on
-other people's computers stay, but stop syncing.
-
-::: {layout-ncol=2}
-![The menu on a project that isn't on this computer.](images/shared-card-menu.png)
-
-![Braids asks before you leave a project.](images/shared-card-leave.png)
-:::
+You can't delete the project that's open in the current window.

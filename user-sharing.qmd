@@ -7,27 +7,44 @@ title: "Project Sharing and Collaboration"
 A Braids sync server lets you share projects with colleagues. Someone in your organisation needs
 to [set one up](setup-sync-server.qmd) first.
 
-Your administrator may have already set Braids up with your sync server's address. If not, ask
-them for it. On Posit Connect, the address looks like
-`https://connect.example.com/content/1234abcd-…/`.
+Your team's sync server runs on your Posit Connect server, so you sign in to it with your Connect
+account.
+
+### Signed in for you
+
+If Positron already has your Connect sign-in, Braids signs you in to the sync server
+automatically, and your name appears in the user menu. This happens when:
+
+- Workbench manages your Posit Connect sign-in,
+- you use Posit Connect as your AI provider, or
+- you've signed in to Connect in Posit Publisher. Positron may first ask, under **Accounts**,
+  whether Posit Assistant may use that sign-in.
+
+To sign out of a sync server Braids signed you in to this way, sign out where the Connect sign-in
+comes from.
+
+### Sign in yourself
 
 ::: {.callout-note}
 If there's no **Add account…** in the user menu, your administrator has turned off sync and
 sharing in Braids.
 :::
 
-1. Click the user menu at the top right of Braids.
-2. Choose **Add account…**.
-3. What you see depends on how your administrator set up Braids:
-   - **One sync server:** the dialog goes straight to the sign-in buttons.
-   - **Several sync servers:** choose yours from the list.
-   - **No sync server set up:** enter the address in **Server URL**, or paste it.
-4. Click **Sign in via browser**, or **Use a code instead** if the browser doesn't open.
-5. If Braids shows **"Approve the sign-in in Posit Connect."**, click **Open Connect in
+1. Click the user menu at the top right of Braids, and choose **Add account…**. Or, in the Braids
+   view in Positron, click the account button at the top of **Projects** and choose
+   **Sign In…**.
+2. What you see depends on how your administrator set up Braids:
+   - **One server:** the dialog goes straight to the sign-in buttons.
+   - **Several servers:** choose yours from the list.
+   - **No server set up:** enter your Connect address in **Posit Connect server**, for example
+     `https://connect.example.com`. Braids looks for the sync server at `/braids-sync` on it. If
+     your administrator gave you a different sync server address, enter it under **Advanced**.
+3. Click **Sign in via browser**, or **Use a code instead** if the browser doesn't open.
+4. If Braids shows **"Approve the sign-in in Posit Connect."**, click **Open Connect in
    browser**, sign in to Connect if asked, and approve.
-6. Back in Braids, you are now signed in. Your name appears in the user menu.
+5. Back in Braids, you are now signed in. Your name appears in the user menu.
 
-![The Sign in dialog when your administrator has set up one sync server.](images/sync-sign-in.png){width=70%}
+![The Sign in dialog, asking for your Posit Connect server.](images/sync-sign-in.png){width=70%}
 
 ::: {.callout-important}
 - **Each account has its own history.** Projects and conversations from before you signed in
@@ -115,9 +132,9 @@ When a colleague sends you a project link:
    ![The shared project open in Braids.](images/open-link-project.png){width=70%}
 
 If you already have a copy of the project, Braids opens that copy. Copies go in the `Braids`
-folder in your home folder, `~/Braids`, where you can open and browse them like any other folder.
-To put them somewhere else, add a folder to `~/.posit/assistant/settings.json`, then reopen
-Braids:
+folder in your home folder, `~/Braids`, with the new projects you create, where you can open and
+browse them like any other folder. To put them somewhere else, add a folder to
+`~/.posit/assistant/settings.json`, then reopen Braids:
 
 ```json
 { "braids": { "workspacesFolder": "~/Projects/Braids" } }
@@ -130,8 +147,8 @@ If you have a sharing URL but can't use the share page's buttons, open the Comma
 
 ![Pasting a sharing URL into Open Braids Sharing URL… in Positron.](images/positron-sharing-url.png){width=70%}
 
-Once Braids' **Home** screen is available in Positron, you can also join, download and leave
-shared projects there; see [Project Management](user-projects.qmd).
+Once you've joined a project, it's listed in the Braids view's **Projects**, on every computer
+you sign in from. See [Project Management](user-projects.qmd).
 
 ## Working together
 

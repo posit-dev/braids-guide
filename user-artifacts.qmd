@@ -95,6 +95,30 @@ both, and collaborators see it once the project syncs.
 To start again within a conversation, type `/clear` and send it. Braids opens a new conversation
 that keeps your model settings and every artifact. `/new` starts a blank conversation.
 
+### Hand off to a new conversation {#hand-off}
+
+When a conversation gets long, type `/hand-off` and send it. The assistant writes a summary of
+the work so far: the goal, the decisions made, the files involved and what to do next. Braids
+then starts a new conversation with that summary already sent, and links the conversation's
+artifacts to it. Add what you want to do next after the command, for example
+`/hand-off build a report of these findings for the sales team`.
+
+To read and edit the summary before it's sent, use `/hand-off --draft`.
+
+## Files in the conversation {#files}
+
+When the assistant mentions a file in the project, its name is a link. Click it to open the file in
+the panel next to the conversation:
+
+- A report or dashboard opens as that document.
+- A Markdown or text file opens rendered. Click **Edit** to change it, then **Done** to save, or
+  **Cancel**.
+- Other text files, such as R or Python scripts, open in an editor. Click **Save**, or press
+  **Ctrl+S** (Windows, Linux) or **Cmd+S** (Mac), to save your changes.
+
+Click **Open in Positron** to open the file in Positron's own editor instead. If you have unsaved
+changes, Braids asks whether to save them first.
+
 ## Versions
 
 When the assistant builds on an artifact, it makes a new version of it instead of a new artifact.

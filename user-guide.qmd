@@ -30,18 +30,25 @@ colleagues. You will see who else is in the project, and conversations and resul
 - [Publishing](user-publishing.qmd): publish a report to Posit Connect.
 - [Project Sharing and Collaboration](user-sharing.qmd): sign in to your team's sync server,
   share projects, and work on them together.
-- [Project Management](user-projects.qmd): add, rename, remove and leave projects from Braids'
-  Home screen, once it's available in Positron.
+- [Project Management](user-projects.qmd): create, open, and remove projects from the Braids view
+  in Positron.
 
 ## What you need
 
 - **Positron**, either on your own computer (Positron Desktop, using a
   [daily build](#daily-builds)) or in your browser through Posit Workbench.
-- **R**. Most of Braids' data features use R. Python works but is less supported right now^[We need to do some work to better support virtual environments in Braids before Python will work well.].
+- **R**, **Python**, or both. If a project has a `.venv` folder, Braids runs Python from it.
+- **Quarto**, for reports. If Braids says "Quarto is unavailable in this environment", install
+  Quarto from [quarto.org](https://quarto.org) and restart Positron.
 - **An AI model provider** that your organization allows, such as Amazon Bedrock or Posit AI.
   Ask your administrator if you don't know which one to use.
-- *Optional:* the web address of your team's **sync server**, and of your **Posit Connect**
-  server.
+- *Optional:* the address of your team's **Posit Connect** server, which also hosts your team's
+  **sync server**.
+
+You don't need to install R or Python packages first. When you add a database or a pin, Braids
+installs the packages it needs to read it, and the assistant installs the packages its code needs
+as it works. Braids installs R packages into your personal library, from the package repository
+your R session already uses.
 
 ## Step 1: Switch Positron Desktop to daily builds {#daily-builds}
 
@@ -60,51 +67,7 @@ Positron on Posit Workbench, skip this step.
 From now on, a new version is available most days. To install it, choose **Restart to Update**
 again.
 
-## Step 2: Open a folder in Positron
-
-When running in Positron, Braids works on one project at a time. Items that Braids makes for a project are saved in the current Positron workspace.
-
-1. Open Positron.
-2. Create a new, empty folder for your project, or open an existing one: **File > Open
-   Folder…**
-3. If Positron asks whether you trust the folder, choose to trust it only if you know where its
-   contents came from. Posit Assistant, and so Braids, doesn't run in an untrusted folder. If the
-   folder opens in **Restricted Mode**, click **Manage** in the banner at the top, then click
-   **Trust**.
-
-   ![Positron's Workspace Trust page, with the Trust button.](images/workspace-trust.png)
-
-::: {.callout-tip}
-Braids needs **exactly one** folder open in the Positron window. If you see "Braids requires
-exactly one workspace folder in this Positron window", open a single folder and try again.
-:::
-
-## Step 3: Get R ready
-
-If you haven't used R much, or not in a while, check that R starts and has some common packages.
-
-1. In Positron's **Console** pane, start an R console.
-2. Run:
-
-   ```r
-   install.packages(c("knitr", "rmarkdown", "tidyverse"))
-   ```
-
-3. If R asks whether to create a personal library, type `yes` and press Enter.
-4. On Desktop, R may ask you to choose a download mirror. Any nearby one is fine.
-
-Some features need extra packages. The agent in Braids can install these later, but if you'd like you can install them now.
-
-| To do this                       | Install these R packages |
-| -------------------------------- | ------------------------ |
-| Read pins from Posit Connect     | `pins`, `rsconnect`      |
-| Connect to databases             | `DBI`, `odbc`            |
-| Publish reports that Connect re-runs | `renv`               |
-
-Reports also need **Quarto**. If Braids says "Quarto is unavailable in this environment", install
-Quarto from [quarto.org](https://quarto.org) and restart Positron.
-
-## Step 4: Set up an AI model {#ai-model}
+## Step 2: Set up an AI model {#ai-model}
 
 1. Click the **Posit Assistant** icon in the bar on the far left of Positron.
 2. If you see a chat box with a model name at its bottom right (for example "Haiku 5.5"), you are
@@ -118,26 +81,21 @@ Providers**, or from inside Braids through your user menu (**Configure AI provid
 ![The Posit Assistant panel, ready to chat. The selected model is shown at the bottom right of the
 chat box.](images/assistant-model-selected.png){width=50%}
 
-## Step 5: Turn on Braids {#turn-on-braids}
+## Step 3: Turn on Braids {#turn-on-braids}
 
-Braids is an experimental feature, so it is off by default. If your administrator has already
-turned it on for you, skip this step.
+Braids is experimental, so it is off by default. If your administrator has already turned it on
+for you, skip this step.
 
-1. Open the Command Palette: **Ctrl+Shift+P** (Windows, Linux) or **Cmd+Shift+P** (Mac).
-2. Type **Open User Settings (JSON)** and press Enter.
-3. Add this line near the very end, on the line before the final `}`, then save and close the file:
+1. Open Positron's settings: **Ctrl+,** (Windows, Linux) or **Cmd+,** (Mac).
+2. Search for `braids`.
+3. Tick **Assistant: Braids Enabled**.
 
-   ```json
-   "assistant.experimentalFeatures": true,
-   ```
+![The Braids Enabled setting in Positron's settings.](images/settings-braids-enabled.png){width=70%}
 
-   The setting may look faded. That's normal.
+The **Braids** icon appears in the bar on the far left of Positron straight away. If it doesn't,
+open the Command Palette, type **Reload Window** and press Enter.
 
-![](images/settings-experimental-features.png){width=50%}
-
-4. Open the Command Palette again, type "Reload Window" and press Enter.
-
-## Step 6: Update Posit Assistant {#dev-build}
+## Step 4: Update Posit Assistant {#dev-build}
 
 On Positron Desktop, Braids needs the latest development build of Posit Assistant.
 
@@ -157,16 +115,43 @@ On Positron Desktop, Braids needs the latest development build of Posit Assistan
 Development builds change often and may be less stable. To get the latest one, run `/dev-update`
 again.
 
-## Step 7: Open Braids
+## Step 5: Open Braids {#open-braids}
 
-1. Open the Command Palette (**Ctrl/Cmd+Shift+P**).
-2. Type **Open Braids** and press Enter.
+Click the **Braids** icon in the bar on the far left of Positron. The Braids view has two parts:
 
-Braids fills the Positron window. To get back to the normal Positron view, open the user menu at
-the top right of Braids and choose **Open Positron**. Or, just close the Braids window.
+- **Get Started** offers to open the folder that's open in this window in Braids, and to trust
+  your Braids projects.
+- **Projects** lists your Braids projects. Buttons at its top create a new project, open a folder
+  as a project, switch account, and refresh the list.
 
-If you would rather keep Braids in a tab next to your other files, use **Open Braids in Editor**
-instead.
+![The Braids view in Positron, with Get Started and Projects.](images/braids-view.png){width=40%}
+
+Each Braids project is a folder. To start working:
+
+- **For a new project**, click **+** at the top of **Projects**. Braids creates a folder for it in
+  `~/Braids`, the `Braids` folder in your home folder, and opens it.
+- **For a folder you already have**, click the folder button at the top of **Projects** and choose
+  it, or open the folder in Positron and click **Open This Workspace in Braids**.
+- **For a project you've used before**, click it in **Projects**.
+
+Braids opens the project in its own Positron window. To get back to the normal Positron view, open
+the user menu at the top right of Braids and choose **Open Positron**, or close the Braids window.
+
+Positron asks whether you trust each folder it opens, and Posit Assistant, and so Braids, doesn't
+run in an untrusted folder. Trust a folder only if you know where its contents came from. To trust
+every project in `~/Braids` at once, click **Trust All Braids Projects** under **Get Started**. If a
+folder opens in **Restricted Mode**, click **Manage** in the banner at the top, then click
+**Trust**.
+
+![Positron's Workspace Trust page, with the Trust button.](images/workspace-trust.png)
+
+You can also open Braids from the Command Palette: **Open Braids** opens the folder in this window
+in a Braids window, and **Open Braids in Editor** opens it in a tab next to your other files.
+
+::: {.callout-tip}
+Braids needs **exactly one** folder open in the Positron window. If you see "Braids requires
+exactly one workspace folder in this Positron window", open a single folder and try again.
+:::
 
 ![A new project in Braids.](images/fresh-project.png)
 
@@ -178,21 +163,22 @@ When Braids opens on a project, you see the project page:
 - **The message box**: type a question or request here. Each message you send from this page
   starts a new conversation.
 - **Conversations**: your earlier conversations.
-- **Artifacts**: charts and tables you saved.
-- **Live documents**: reports and dashboards.
 - **Data**: the data sources saved in this project.
+- **Artifacts**: charts and tables you saved.
+- **Documents**: reports and dashboards.
 
 At the top right is your **user menu**. It holds your accounts, **Add account…**, **Configure AI
 providers**, **Connect servers**, and **About**.
 
-![The project page: the heading and message box, then Data, Conversations, Artifacts
-and Live documents. The user menu is at the top right.](images/project-page.png)
+![The project page: the heading and message box, then Conversations, Data, Artifacts and
+Documents. The user menu is at the top right.](images/project-page.png)
 
 ## Using Braids on Workbench
 
 Braids works the same way in Positron on Posit Workbench, with a few differences:
 
-- **Signing in to a sync server** shows a code to enter in a browser, if the credentials are not already managed by Workbench.
+- **Signing in to a sync server** happens automatically if Workbench manages your Posit Connect
+  sign-in. Otherwise, Braids shows a code to enter in your browser.
 - **Joining a shared project** uses the Command Palette. Copy the URL under **Using Posit Workbench?** on
   the share page, then run **Open Braids Sharing URL…** from the Command Palette and paste it. See
   [Join from the Command Palette](user-sharing.qmd#join-on-workbench).
@@ -203,7 +189,7 @@ Braids works the same way in Positron on Posit Workbench, with a few differences
 
 | You see | What to do |
 | -------------------------------------------------- | -------------------------------------------------- |
-| No **Open Braids** command | Check [Step 5](#turn-on-braids). Make sure Posit Assistant is turned on. |
+| No **Braids** icon, or no **Open Braids** command | Check [Step 3](#turn-on-braids). Make sure Posit Assistant is turned on. |
 | "Braids requires exactly one workspace folder in this Positron window." | Open a single folder with **File > Open Folder…**. |
 | "Quarto is unavailable in this environment." | Install Quarto and restart Positron. |
 | "Your administrator hasn't allowed this sync server." | Use the sync server your administrator gave you. |

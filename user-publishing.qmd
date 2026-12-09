@@ -24,8 +24,14 @@ The first time you click **Publish**, Braids asks where to publish. Choose **Pos
 Braids remembers the servers you add. To add another, or remove one, open the user menu and
 choose **Connect servers**.
 
+If Positron already has a Connect sign-in, from Workbench, Posit Publisher, or the Posit Connect AI
+provider, its server is listed already, and you don't need to sign in again. You can't edit or
+remove it in Braids.
+
 Publishing an R dashboard, or a source report that runs R, needs the `renv` R package installed.
-Braids uses it to work out which R packages to install on Connect.
+Braids uses it to work out which R packages to install on Connect. If it's missing, publishing
+stops and says so: install it with `install.packages("renv")`, or ask the assistant to, then
+publish again.
 
 A Python dashboard or a source report that runs Python needs Python and a `requirements.txt`
 listing its packages. Braids uses the file in the project root if one exists, or the one saved

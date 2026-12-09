@@ -15,10 +15,34 @@ Click **Add data source** next to the **Data** heading. The dialog has three cho
      computer or by Workbench.
    - **Databases** lists the database drivers and data source names (DSNs) installed on your
      computer.
-3. Fill in what Braids asks for, then click **Test and Add**.
+3. Fill in what Braids asks for, then click **Test and Add**. If the R packages for the database,
+   such as `DBI` and `odbc`, aren't installed, Braids installs them first.
 
 Braids saves your password or token in Positron's secure storage, not in the project. It queries
 the database directly when it needs data.
+
+### Logins from environment variables {#login-variables}
+
+Each login field, such as a username, password or token, has a **Value** / **Env var** toggle
+beside it:
+
+- **Value**: type the login itself. Braids keeps it for you only.
+- **Env var**: type the name of an environment variable that holds it, or pick one from the list.
+  The list shows names set in your `.Renviron` files and in Positron's environment.
+
+When you choose **Env var**, Braids also saves the variable's name, but never its value, in the
+project. Collaborators are offered the same name when they log in, which suits a team where
+everyone sets, for example, `SNOWFLAKE_PASSWORD` in their own `.Renviron`.
+
+### Logging in to a shared project's databases
+
+When you open a project with a database you haven't logged in to, for example one a colleague
+added, Braids asks for your login. Each field suggests the variable name the project saved, if
+there is one. Click **Connect** to test the login and save it, or **Save anyway** to save it
+without testing.
+
+If you skip this, the database shows **Log in** in the project's **Data** table. Click it when
+you're ready.
 
 ## Pins from Posit Connect
 
@@ -27,7 +51,13 @@ Pins are datasets saved on Posit Connect.
 1. Click **Add data source**, then **Pins**.
 2. If you haven't added a Connect server yet, click **Add a Connect server**. Enter your Connect
    address and click **Sign in with a browser**, then approve the request in Connect.
-3. Choose your Connect server, find the pin (use **Filter pins**), and add it.
+3. Choose your Connect server, find the pin (use **Filter pins**), and add it. If the `pins`
+   package isn't installed, Braids installs it first.
+
+If you've already signed in to Posit Connect elsewhere in Positron, for example in Posit Publisher
+or for the Posit Connect AI provider, or Workbench manages your Connect sign-in, Braids uses that
+sign-in and lists the server under **Connect servers** already. Positron may first ask, under
+**Accounts**, whether Posit Assistant may use your Posit Publisher sign-in.
 
 ![Adding a Connect server from the Pins view.](images/pins-add-connect-server.png){width=70%}
 
