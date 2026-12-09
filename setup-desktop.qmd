@@ -20,6 +20,12 @@ the [User Guide](user-guide.qmd), which covers switching Positron to daily build
 `dailies`. A new daily build comes out most days, and users install it with **Restart to
 Update**.
 
+::: {.callout-note}
+## The rest of this page is optional
+Most users can set up Braids on Desktop themselves by following the User Guide. The settings
+below are for administrators who want to change the defaults for their users.
+:::
+
 ## Turn Braids on
 
 Braids is off by default. Any of these turns it on:
