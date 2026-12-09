@@ -6,7 +6,7 @@ title: "Braids in Positron Desktop"
 
 - A daily build of Positron. **Open Braids** opens Braids in a separate window, which needs
   Positron 2026.08.0-109 or later.
-- A dev build of Posit Assistant.
+- A recent Posit Assistant.
 - R, Python, or both.
 - Quarto, for reports.
 - The `renv` R package, to publish R content to Connect. Braids installs the other R packages it
@@ -14,16 +14,11 @@ title: "Braids in Positron Desktop"
 
 ## What users do themselves {#user-steps}
 
-On Desktop, each user installs and updates Positron and Posit Assistant on their own computer.
-Tell them to follow the [User Guide](user-guide.qmd), which covers:
-
-- switching Positron to daily builds ([Step 1](user-guide.qmd#daily-builds)), with the
-  `update.positron.channel` setting set to `dailies`;
-- installing the Posit Assistant dev build with `/dev-update`
-  ([Step 4](user-guide.qmd#dev-build)).
-
-Both change often. Users install a new Positron build with **Restart to Update**, and a new Posit
-Assistant build by running `/dev-update` again.
+On Desktop, each user installs and updates Positron on their own computer. Tell them to follow
+the [User Guide](user-guide.qmd), which covers switching Positron to daily builds
+([Step 1](user-guide.qmd#daily-builds)), with the `update.positron.channel` setting set to
+`dailies`. A new daily build comes out most days, and users install it with **Restart to
+Update**.
 
 ## Turn Braids on
 

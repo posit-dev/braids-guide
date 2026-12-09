@@ -18,7 +18,7 @@ This guide is for administrators or technical users rolling Braids out to their 
    [Positron Desktop](setup-desktop.qmd). On Workbench with Connect identity federation, users are
    signed in to the sync server automatically.
 4. **Tell your users** what's been set up, and send them the [User Guide](user-guide.qmd). On
-   Desktop, they need to switch Positron to daily builds and update Posit Assistant themselves.
+   Desktop, they need to switch Positron to daily builds themselves.
 
 As an optional extra, you can also host [Braids on Posit Connect](setup-connect.qmd), in the
 browser with no Positron.

@@ -10,7 +10,7 @@ full list and what each one needs.
 ## Add a provider
 
 Users can add a provider themselves from Posit Assistant's provider screen (see the
-[User Guide, Step 4](user-guide.qmd#ai-model)). Tell them which provider your organisation uses.
+[User Guide, Step 2](user-guide.qmd#ai-model)). Tell them which provider your organisation uses.
 
 Some providers need no setup by the user:
 

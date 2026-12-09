@@ -95,27 +95,7 @@ for you, skip this step.
 The **Braids** icon appears in the bar on the far left of Positron straight away. If it doesn't,
 open the Command Palette, type **Reload Window** and press Enter.
 
-## Step 4: Update Posit Assistant {#dev-build}
-
-On Positron Desktop, Braids needs the latest development build of Posit Assistant.
-
-1. Click the **Posit Assistant** icon in the bar on the far left of Positron.
-2. In the chat box, type `/dev-update` and press Enter.
-
-   ![The /dev-update command in the chat box.](images/dev-update-command.png){width=50%}
-
-3. When Positron says a newer dev build is available, click **Update Now**.
-
-   ![A newer development build is available.](images/dev-update-available.png){width=50%}
-
-4. When the update has installed, click **Reload**.
-
-   ![Positron asks to reload after the update.](images/dev-update-reload.png){width=50%}
-
-Development builds change often and may be less stable. To get the latest one, run `/dev-update`
-again.
-
-## Step 5: Open Braids {#open-braids}
+## Step 4: Open Braids {#open-braids}
 
 Click the **Braids** icon in the bar on the far left of Positron. The Braids view has two parts:
 
