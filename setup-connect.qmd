@@ -21,6 +21,21 @@ run on the Connect server, inside the Braids content item.
   publishing and the Connect LLM gateway all act as them.
 - **People sign in to the sync server**, which must be on the same Connect server.
 
+## Connect 2026.12.0 or later {#content-home}
+
+::: {.callout-warning}
+## Braids on Connect needs a content home directory
+Braids on Connect keeps each person's projects, conversations and sign-ins in a
+[content home directory](https://docs.posit.co/connect/__unreleased__/user/content-home/), which
+needs Posit Connect 2026.12.0 or later. Without one, Braids refuses to serve anyone. There is no
+other storage option, so on older versions of Connect, use Braids in Positron instead.
+:::
+
+The content home directory keeps each person's home folder, and the R and Python packages Braids
+shares between them, across restarts and redeploys. Turn it on in the content's **Runtime**
+settings (see [Deploy](#deploy)). Unlike the [sync server](setup-sync-server.qmd#storage), Braids
+on Connect can't use an external database.
+
 ## Before you start
 
 You need:
@@ -29,7 +44,8 @@ You need:
   - Python content, on Linux with Landlock turned on in the kernel. Braids uses Landlock to keep
     each person's server apart. Linux 6.12 or later is best (see
     [Current limits](#current-limits)).
-  - **content home directories** for content (Connect 2026.12.0 or later),
+  - **content home directories** for content (Connect 2026.12.0 or later; see
+    [above](#content-home)),
   - R 4.6 under `/opt/R`, Python 3.14 under `/opt/python`, and Quarto under `/opt/quarto`. Other
     versions or locations work if you set the paths as content environment variables (see
     [Environment variables](#environment-variables)).
@@ -38,15 +54,20 @@ You need:
   authentication type. The **Viewer** role is enough. A Connect administrator creates this.
 - For the Connect LLM gateway, the gateway's **Anthropic** integration (see
   [LLM provider](setup-llm-provider.qmd#connect-gateway)).
-- The Braids bundle, `braids-connect-<version>.tar.gz`.
+- **The Braids on Connect bundle** for your Connect server's processor, from the
+  [Braids on Connect 0.1.0-pre0 release](https://github.com/posit-dev/braids-guide/releases/tag/braids-connect/v0.1.0-pre0):
+  `braids-connect-0.1.0-pre0-linux-x64.tar.gz` for x86-64 (Intel and AMD) servers, or
+  `braids-connect-0.1.0-pre0-linux-arm64.tar.gz` for ARM servers. Each one includes the Node.js
+  it needs, so Connect doesn't need Node.js turned on.
 - Publisher rights on that Connect server, and a Connect API key.
 - [`rsconnect-python`](https://docs.posit.co/rsconnect-python/), on the machine you deploy from.
 
-## Deploy
+## Deploy {#deploy}
 
 ```{mermaid}
 flowchart TD
-  B[Deploy the bundle] --> C[Set Access: signed-in users only]
+  A[Download the bundle] --> B[Deploy the bundle]
+  B --> C[Set Access: signed-in users only]
   C --> D[Associate the Visitor API Key<br>and gateway integrations]
   D --> E[Set environment variables]
   E --> F[Turn on the content home directory<br>and set Max processes to 1]
@@ -54,32 +75,45 @@ flowchart TD
   G --> H[Open the content URL<br>and check you're signed in]
 ```
 
-1. **Deploy the bundle.** With `rsconnect-python`:
+1. **Download the bundle** from the
+   [release](https://github.com/posit-dev/braids-guide/releases/tag/braids-connect/v0.1.0-pre0).
+   For an x86-64 server:
 
    ```sh
-   rsconnect deploy bundle braids-connect-<version>.tar.gz \
+   curl -LO https://github.com/posit-dev/braids-guide/releases/download/braids-connect/v0.1.0-pre0/braids-connect-0.1.0-pre0-linux-x64.tar.gz
+   ```
+
+   For an ARM server, replace `x64` with `arm64`. To find out which you have, run `uname -m` on the
+   Connect server: `x86_64` is x64, and `aarch64` is arm64. To check the download, also download
+   the matching `.sha256` file from the release, and run
+   `shasum -a 256 -c braids-connect-0.1.0-pre0-linux-x64.tar.gz.sha256`.
+
+2. **Deploy the bundle.** With `rsconnect-python`:
+
+   ```sh
+   rsconnect deploy bundle braids-connect-0.1.0-pre0-linux-x64.tar.gz \
      --server https://connect.example.com --api-key <your-api-key> \
      --title "Braids"
    ```
 
-2. **Set who can use it.** In the content's **Access** settings, choose signed-in users or
+3. **Set who can use it.** In the content's **Access** settings, choose signed-in users or
    specific users and groups. Braids refuses to start if the content allows anonymous viewers,
    and shows a page saying so.
 
-3. **Associate the integrations.** In the content's **Access** settings, associate exactly one
+4. **Associate the integrations.** In the content's **Access** settings, associate exactly one
    Visitor API Key integration. Without it, Braids can't sign people in or use the LLM gateway.
    To use the gateway, associate its Anthropic integration too.
 
-4. **Set environment variables** in the content's **Vars** settings. See the table below. At a
+5. **Set environment variables** in the content's **Vars** settings. See the table below. At a
    minimum, set the two sign-in variables and an AI provider.
 
-5. **Set up the content's runtime.** In the content's **Runtime** settings, turn on **Use a
+6. **Set up the content's runtime.** In the content's **Runtime** settings, turn on **Use a
    content home directory**, and set **Max processes** to 1. Each process has its own limit on how
    many people it serves, and with one process that limit is the real one.
 
-6. **Restart** the content and open its URL. You should be signed in with your Connect account.
+7. **Restart** the content and open its URL. You should be signed in with your Connect account.
 
-7. **Optional: link the sync server to Braids.** Set `SYNC_SERVER_BRAIDS_URL` on the sync server
+8. **Optional: link the sync server to Braids.** Set `SYNC_SERVER_BRAIDS_URL` on the sync server
    to this content's URL. Project links then offer **Open in Browser** (see
    [Sync server environment variables](setup-sync-server.qmd#environment-variables)).
 

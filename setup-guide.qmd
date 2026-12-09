@@ -21,7 +21,7 @@ This guide is for administrators or technical users rolling Braids out to their 
    Desktop, they need to switch Positron to daily builds themselves.
 
 As an optional extra, you can also host [Braids on Posit Connect](setup-connect.qmd), in the
-browser with no Positron.
+browser with no Positron. It needs Posit Connect 2026.12.0 or later, for content home directories.
 
 ## How the pieces fit together
 
