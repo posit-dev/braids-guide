@@ -121,8 +121,10 @@ On first start, Braids installs R and Python packages in the background (see
 [Packages](#packages)). Until that finishes, some packages may be missing.
 
 To upgrade, deploy the new bundle to the same content item, so people keep the same address.
-Find the content item's GUID in its **Info** settings, then add `--app-id <guid>` to the
-`rsconnect` command. Content settings and environment variables stay as they are.
+Find the content item's GUID in its **Info** settings, then add `--guid <guid> --no-verify` to
+the `rsconnect` command. Without `--no-verify`, `rsconnect` checks the new version before
+switching to it, and that check fails while the running version still holds your Braids session.
+Content settings and environment variables stay as they are.
 
 ## Content settings
 

@@ -89,7 +89,7 @@ flowchart TD
 
 To upgrade, download the new bundle and deploy it to the same content item, so the content keeps
 its custom URL, settings and data. Find the content item's GUID in its **Info** settings, then add
-`--app-id <guid>` to the `rsconnect` command. Read [Current limits](#current-limits) before
+`--guid <guid>` to the `rsconnect` command. Read [Current limits](#current-limits) before
 upgrading.
 
 ## The /braids-sync URL {#braids-sync-url}
