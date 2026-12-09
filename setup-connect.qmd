@@ -14,7 +14,7 @@ with their Connect account, and use Braids without installing Positron. R, Pytho
 run on the Connect server, inside the Braids content item.
 
 - **Each person gets their own Braids server.** Braids on Connect is a Python app that starts a
-  separate Braids server for each person, with its own home folder in the content's data
+  separate Braids server for each person, with its own home folder in the content home
   directory. Each server is sandboxed, so one person's R and Python code can't read anyone else's
   projects, conversations or sign-ins.
 - **People sign in with Connect.** They're signed in automatically when they open Braids, and sync,
@@ -29,7 +29,7 @@ You need:
   - Python content, on Linux with Landlock turned on in the kernel. Braids uses Landlock to keep
     each person's server apart. Linux 6.12 or later is best (see
     [Current limits](#current-limits)).
-  - a **persistent content data directory** for content,
+  - **content home directories** for content (Connect 2026.12.0 or later),
   - R 4.6 under `/opt/R`, Python 3.14 under `/opt/python`, and Quarto under `/opt/quarto`. Other
     versions or locations work if you set the paths as content environment variables (see
     [Environment variables](#environment-variables)).
@@ -49,7 +49,7 @@ flowchart TD
   B[Deploy the bundle] --> C[Set Access: signed-in users only]
   C --> D[Associate the Visitor API Key<br>and gateway integrations]
   D --> E[Set environment variables]
-  E --> F[Set Max processes to 1]
+  E --> F[Turn on the content home directory<br>and set Max processes to 1]
   F --> G[Restart the content]
   G --> H[Open the content URL<br>and check you're signed in]
 ```
@@ -73,8 +73,9 @@ flowchart TD
 4. **Set environment variables** in the content's **Vars** settings. See the table below. At a
    minimum, set the two sign-in variables and an AI provider.
 
-5. **Set Max processes to 1** in the content's **Runtime** settings. Each process has its own
-   limit on how many people it serves, and with one process that limit is the real one.
+5. **Set up the content's runtime.** In the content's **Runtime** settings, turn on **Use a
+   content home directory**, and set **Max processes** to 1. Each process has its own limit on how
+   many people it serves, and with one process that limit is the real one.
 
 6. **Restart** the content and open its URL. You should be signed in with your Connect account.
 
@@ -95,7 +96,7 @@ Find the content item's GUID in its **Info** settings, then add `--app-id <guid>
 | ------------------------- | ----------------------------------- | ---------------------------------------- |
 | Access | Signed-in users, or chosen users and groups | Braids refuses to start if anonymous viewers are allowed. |
 | Integrations | Exactly one Visitor API Key integration, and the gateway's Anthropic integration if you use it | Signs people in, and lets each person's Braids server sync, publish and use the gateway as them. |
-| Persistent data directory | On | Keeps each person's home folder, projects and conversations, and the shared packages, across restarts. Without the required data-root configuration, the default supervisor refuses to serve viewers. |
+| Use a content home directory | On | Keeps each person's home folder, projects and conversations, and the shared packages, across restarts and redeploys. Without it, Braids refuses to serve anyone. |
 | Max processes | 1 | Each process has its own limit on how many people it serves, and a person's second browser tab must reach the process that holds their folder. |
 
 Braids reads the Access setting when it starts. After changing it, restart the content.
@@ -103,7 +104,7 @@ Braids reads the Access setting when it starts. After changing it, restart the c
 ## Environment variables
 
 Connect sets `CONNECT_SERVER`, `CONNECT_CONTENT_GUID`, `CONNECT_API_KEY`,
-`CONNECT_SHARED_SECRET`, and `CONNECT_CONTENT_DATA_DIR` itself. Braids keeps the content's
+`CONNECT_SHARED_SECRET`, and, with a content home directory, `CONNECT_CONTENT_DATA_DIR` itself. Braids keeps the content's
 Connect API key out of each person's server.
 
 **Sign-in (required)**
@@ -111,7 +112,7 @@ Connect API key out of each person's server.
 | Variable | Value | What it does |
 | ------------------------------ | ------------------------------ | ---------------------------------------- |
 | `POSIT_ASSISTANT_AUTH_MODE` | `sync-server` | Signs people in through the sync server. |
-| `POSIT_ASSISTANT_AUTH_SYNC_ISSUERS` | The sync server's content URL | Which sync server to use. Separate several with commas. With one, people are sent straight to it. |
+| `POSIT_ASSISTANT_AUTH_SYNC_ISSUERS` | `connect:https://connect.example.com`, or the sync server's content URL | Which sync server to use: with `connect:`, the one at [`/braids-sync`](setup-sync-server.qmd#braids-sync-url) on that Connect server. Separate several with commas. With one, people are sent straight to it. |
 
 **AI provider (pick one)**
 
@@ -159,12 +160,13 @@ restart.
 
 ## Packages
 
-On first start, Braids installs these once into shared libraries in the content data directory,
+On first start, Braids installs these once into shared libraries in the content home directory,
 once per R or Python version:
 
-- **R:** `rmarkdown`, `knitr`, `shiny`, `bslib`, `tidyverse`, `odbc`, `DBI`, `httr2`, `pins`,
-  `arrow`, from Posit Package Manager's binaries.
-- **Python:** `shiny`, Quarto's Jupyter packages, and `pip`, using Connect's `uv`.
+- **R:** `rmarkdown`, `knitr`, `shiny`, `bslib`, `tidyverse`, `gt`, `odbc`, `DBI`, `httr2`,
+  `pins`, `arrow`, from Posit Package Manager's binaries.
+- **Python:** `shiny`, Quarto's Jupyter packages, `pandas`, `polars`, `great_tables` and `pip`,
+  using Connect's `uv`.
 
 A separate step installs them, in the background. Each person's server can use the shared
 libraries but not change them. Other packages people install go into their own library, in their

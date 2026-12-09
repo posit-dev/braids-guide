@@ -19,14 +19,17 @@ added to projects. It keeps:
 
 You need:
 
-- The sync server bundle, `braids-sync-server-<version>.tar.gz`.
-- A Posit Connect server that:
+- **The sync server bundle**, `braids-sync-server-0.1.0-pre0.tar.gz`, from the
+  [sync server 0.1.0-pre0 release](https://github.com/posit-dev/assistant/releases/tag/sync-server/v0.1.0-pre0).
+  It's ready to deploy to Connect as it is.
+- **A Posit Connect server** that:
   - can run Python 3.11 or later,
-  - gives content a **persistent content data directory** or a **content database** (the server
-    stores its data there),
+  - has somewhere to keep the server's data: a **content home directory** (Connect 2026.12.0 or
+    later) or an **external PostgreSQL database** (see [Storage](#storage)),
   - lets you add an **OAuth integration** that uses the **Connect** template with the **Visitor
     API Key** authentication type. A Connect administrator creates this integration.
-- Publisher rights on that Connect server, and a Connect API key.
+  - has the custom content URL `/braids-sync` free.
+- **Publisher rights** on that Connect server, and a Connect API key.
 - [`rsconnect-python`](https://docs.posit.co/rsconnect-python/), on the machine you deploy from.
 
 ## Deploy {#deploy}
@@ -35,72 +38,155 @@ You need:
 flowchart TD
   A[Deploy the bundle] --> C[Set Access: signed-in users only]
   C --> D[Associate the Visitor<br>API Key integration]
-  D --> E[Set environment variables]
+  D --> V[Set the custom URL<br>/braids-sync]
+  V --> E[Set up storage]
   E --> F[Restart the content]
-  F --> G[Open the content URL<br>and check your name shows]
+  F --> G[Open /braids-sync<br>and check your name shows]
 ```
 
-1. **Deploy the bundle.** With `rsconnect-python`:
+1. **Download the bundle** from the
+   [release](https://github.com/posit-dev/assistant/releases/tag/sync-server/v0.1.0-pre0):
 
    ```sh
-   rsconnect deploy bundle braids-sync-server-<version>.tar.gz \
+   curl -LO https://github.com/posit-dev/assistant/releases/download/sync-server/v0.1.0-pre0/braids-sync-server-0.1.0-pre0.tar.gz
+   ```
+
+   To check the download, also download `braids-sync-server-0.1.0-pre0.tar.gz.sha256` from the
+   release, and run `shasum -a 256 -c braids-sync-server-0.1.0-pre0.tar.gz.sha256`.
+
+2. **Deploy the bundle** with `rsconnect-python`:
+
+   ```sh
+   rsconnect deploy bundle braids-sync-server-0.1.0-pre0.tar.gz \
      --server https://connect.example.com --api-key <your-api-key> \
      --title "Braids sync server"
    ```
 
-   The first start may fail, because the integration is not set up yet. The error in the
-   content logs says: "The sync server signs Connect users in through a Connect Visitor API Key
-   integration, and none is associated with this content."
+   The first start fails, because the server has no integration or storage yet. The content
+   logs say which is missing, for example: "The sync server signs Connect users in through a
+   Connect Visitor API Key integration, and none is associated with this content."
 
-2. **Set who can use it.** In the content's **Access** settings, choose signed-in users or
+3. **Set who can use it.** In the content's **Access** settings, choose signed-in users or
    specific users and groups. Everyone who can view the content can use the sync server. The
    server refuses to start if the content allows anonymous viewers.
 
-3. **Associate the integration.** In the content's **Access** settings, associate a Visitor
+4. **Associate the integration.** In the content's **Access** settings, associate a Visitor
    API Key integration. The server refuses to start without one.
 
-4. **Set environment variables** (optional) in the content's **Vars** settings. See the
-   table below.
+5. **Set the custom URL.** In the content's **General** settings, under **Custom content URL**,
+   enter `/braids-sync`, then save. See [The /braids-sync URL](#braids-sync-url) for why.
 
-5. **Restart** the content and open its URL. The home page should show your name and email.
+6. **Set up storage**: turn on the content home directory, or name a PostgreSQL database. See
+   [Storage](#storage).
 
-6. **Point Braids at it.** Set `braids.syncServers` to the address under **Server address:** on
-   the home page, which has a Copy button. It's the content URL
-   (`https://<connect>/content/<guid>/`).
+7. **Restart** the content and open `https://connect.example.com/braids-sync/`. The home page
+   should show your name and email.
 
    ![The sync server's home page, with the server address to copy.](images/sync-server-home.png){width=60%}
 
-   Set it for your users (see
-   Sync servers for [Desktop](setup-desktop.qmd#sync-servers) or
-   [Workbench](setup-workbench.qmd#sync-servers)), so Braids fills it in and refuses other
-   servers. Otherwise, give users the content URL to paste into Braids.
+8. **Tell your users** the address of your Connect server, or set Braids up with it for them
+   (see [Set up syncing in Braids](#braids-setup)).
 
-To upgrade, deploy the new bundle to the same content item, so users keep the same server
-address. Find the content item's GUID in its **Info** settings, then add `--app-id <guid>` to the
-`rsconnect` command, or upload and deploy the new bundle to that GUID with the API. Read
-[Current limits](#current-limits) before upgrading.
+To upgrade, download the new bundle and deploy it to the same content item, so the content keeps
+its custom URL, settings and data. Find the content item's GUID in its **Info** settings, then add
+`--app-id <guid>` to the `rsconnect` command. Read [Current limits](#current-limits) before
+upgrading.
 
-## Storage and processes
+## The /braids-sync URL {#braids-sync-url}
 
-- **Default:** SQLite in the content's persistent data directory. SQLite allows only one process,
-  so at startup the server sets the content's **Max processes** to 1 through the Connect API. If
-  Connect refuses, the server stops and asks you to set it yourself.
-- **Content database:** if Connect gives the content a database
-  (`CONNECT_CONTENT_DATABASE_URL`), the server uses PostgreSQL instead, and several processes can
-  run.
+Braids finds a sync server through the Connect server it's on, at `/braids-sync`:
 
-## Environment variables
+- When a user signs in, they enter only the Connect server's address, for example
+  `https://connect.example.com`, and Braids signs in to `https://connect.example.com/braids-sync`.
+- When Positron already has a user's Connect sign-in (from Workbench, Posit Publisher, or the Posit
+  Connect AI provider), Braids signs them in to that Connect server's `/braids-sync`
+  automatically.
+
+Without the custom URL, users have to enter the sync server's content URL under **Advanced** in
+the sign-in dialog, and automatic sign-in doesn't find the server.
+
+The custom URL is only how Braids finds the server. The server's own address is still its content
+URL, `https://connect.example.com/content/<guid>/`, shown under **Server address:** on its home
+page. Project links and share pages use that address.
+
+## Storage {#storage}
+
+The server keeps its data in one of these. If you set up both, it uses PostgreSQL.
+
+### Content home directory
+
+Use this on Connect 2026.12.0 or later.
+
+1. In the content's **Runtime** settings, turn on **Use a content home directory**. Connect
+   restarts the content.
+2. Leave **Max processes** at 1. The server keeps a SQLite database in the directory, which only
+   one process can use. At startup the server sets **Max processes** to 1 itself through the
+   Connect API. If Connect refuses, the server stops and asks you to set it.
+
+The directory survives restarts and redeploys. Deleting the content item deletes it. See Connect's
+[content home directory](https://docs.posit.co/connect/__unreleased__/user/content-home/)
+documentation.
+
+::: {.callout-warning}
+Connect advises against keeping SQLite databases in content home directories on Connect servers
+that keep them on NFS, as high-availability setups usually do. Use PostgreSQL there.
+:::
+
+Content home directories aren't available to content that runs as the person viewing it, or
+when a Connect administrator has turned them off.
+
+### External PostgreSQL database
+
+Use this on any Connect version, on high-availability Connect servers, or when you want to run
+more than one process.
+
+1. Create a PostgreSQL database for the sync server, and a login that can create tables in it.
+   The server creates its tables on first start.
+2. In the content's **Vars** settings, set `SYNC_SERVER_DATABASE_URL` to the database's address,
+   for example `postgresql://db.example.com:5432/braids_sync`.
+3. Set the login and TLS settings as more variables, under PostgreSQL's standard names. Settings
+   written in the URL override them.
+
+| Variable | What it does |
+| ------------------------- | -------------------------------------------------- |
+| `PGUSER`, `PGPASSWORD` | The login, if the URL doesn't include it. A password set here needs no percent-encoding. |
+| `PGSSLMODE` | For example `require` or `verify-full`. |
+| `PGSSLROOTCERT` | The CA certificate that `verify-full` checks the server against. |
+| `PGPASSFILE` | A password file. |
+
+`PGSSLROOTCERT` and `PGPASSFILE` name files, which must exist where the content runs. See
+PostgreSQL's [list of variables](https://www.postgresql.org/docs/current/libpq-envars.html) for
+every setting.
+
+With PostgreSQL, several processes can run, and the server doesn't change **Max processes**.
+
+## Environment variables {#environment-variables}
 
 Connect sets `CONNECT_SERVER`, `CONNECT_CONTENT_GUID`, `CONNECT_API_KEY`,
-`CONNECT_SHARED_SECRET`, and either `CONNECT_CONTENT_DATA_DIR` or `CONNECT_CONTENT_DATABASE_URL`
-itself. You can set one more:
+`CONNECT_SHARED_SECRET`, and, with a content home directory, `CONNECT_CONTENT_DATA_DIR` itself.
+You can set these in the content's **Vars** settings:
 
 | Variable | Default | What it does |
 | ------------------------- | ------------------------- | -------------------------------------------------- |
-| `SYNC_SERVER_BRAIDS_URL` | none | Adds an **Open Braids** link to the server's home page, and an **Open in Browser** button to share pages. It must be an `https://` address. Braids in Positron has no web address, so leave this unset unless you also host Braids on the web. Share pages always offer **Open in Positron**. |
+| `SYNC_SERVER_DATABASE_URL` | none | A PostgreSQL database to keep the server's data in, with the `PG` variables above. See [Storage](#storage). |
+| `SYNC_SERVER_BRAIDS_URL` | none | Adds an **Open Braids** link to the server's home page, and an **Open in Browser** button to share pages. It must be an `https://` address. Braids in Positron has no web address, so leave this unset unless you also host [Braids on Connect](setup-connect.qmd). Share pages always offer **Open in Positron**. |
 
-You can also pass it at deploy time with `-E`, for example
+You can also pass them at deploy time with `-E`, for example
 `-E SYNC_SERVER_BRAIDS_URL=https://braids.example.com/`.
+
+## Set up syncing in Braids {#braids-setup}
+
+Once the server is running, users sign in to it from Braids with their Connect account (see the
+User Guide's [sign-in steps](user-sharing.qmd#sign-in-to-your-teams-sync-server)). Each user
+needs:
+
+- **Viewer access** to the sync server's content item, from step 3.
+- **The Connect server's address**, unless Positron already has their Connect sign-in, or you set
+  it for them.
+
+To set the server for your users, and stop Braids using other sync servers, set
+`braids.syncServers` (see Sync servers for [Desktop](setup-desktop.qmd#sync-servers) or
+[Workbench](setup-workbench.qmd#sync-servers)).
 
 ## Current limits {#current-limits}
 

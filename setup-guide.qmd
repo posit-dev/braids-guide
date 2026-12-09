@@ -8,12 +8,15 @@ This guide is for administrators or technical users rolling Braids out to their 
 ## Rollout checklist
 
 1. **Deploy a sync server** on Posit Connect, if users will share projects
-   ([Sync server on Posit Connect](setup-sync-server.qmd)).
+   ([Sync server on Posit Connect](setup-sync-server.qmd)). Deploy the ready-made bundle, give it
+   the custom URL `/braids-sync`, and keep its data in a content home directory or a PostgreSQL
+   database.
 2. **Choose an LLM provider**, and decide which providers and models users may pick
    ([LLM provider](setup-llm-provider.qmd)).
 3. **Configure Positron** where your users run it, so Braids is on and uses your sync server
    and provider: [Positron on Posit Workbench](setup-workbench.qmd) or
-   [Positron Desktop](setup-desktop.qmd).
+   [Positron Desktop](setup-desktop.qmd). On Workbench with Connect identity federation, users are
+   signed in to the sync server automatically.
 4. **Tell your users** what's been set up, and send them the [User Guide](user-guide.qmd). On
    Desktop, they need to switch Positron to daily builds and update Posit Assistant themselves.
 
@@ -49,7 +52,8 @@ flowchart LR
 ```
 
 - **The AI model provider** receives prompts, along with the context the assistant gathers.
-- **The sync server** stores projects users share or open from project links. It is a Python app deployed to Posit Connect. It
-  does not call any AI model.
+- **The sync server** stores projects users share or open from project links. It is a Python app
+  deployed to Posit Connect at `/braids-sync`, where Braids looks for it. It does not call any AI
+  model.
 - **Posit Connect** also hosts pins and published reports.
 - **Databases** are queried directly from the user's R session. Credentials are not synced.
