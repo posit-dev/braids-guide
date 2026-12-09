@@ -44,7 +44,7 @@ sharing in Braids.
    browser**, sign in to Connect if asked, and approve.
 5. Back in Braids, you are now signed in. Your name appears in the user menu.
 
-![The Sign in dialog, asking for your Posit Connect server.](images/sync-sign-in.png){width=70%}
+![The Sign in dialog. Under **Advanced**, Braids shows where it will look for the sync server.](images/sync-sign-in.png){width=70%}
 
 ::: {.callout-important}
 - **Each account has its own history.** Projects and conversations from before you signed in
