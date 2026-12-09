@@ -13,9 +13,30 @@ title: "Braids in Positron on Posit Workbench"
   needs as users add data, and the assistant installs what its code needs, from the repository
   sessions are set up with. Users who can't write to the site library get a personal library.
 
+## Joining shared projects {#joining-shared-projects}
+
+A share page's **Open in Positron** button is a `positron://` link, which the user's own browser
+hands to Positron Desktop on their computer, never to their Workbench session. On Workbench, users
+instead copy the URL under **Using Posit Workbench?** on the share page, and paste it into
+**Open Braids Sharing URL…** in the Command Palette. The User Guide covers this in
+[Open a shared project](user-sharing.qmd#join-on-workbench).
+
+Tell your users about this when you roll Braids out on Workbench.
+
+## Differences users will notice
+
+- **Sync sign-in is automatic with identity federation.** Otherwise, Braids signs in to Connect
+  through Workbench, or shows a code to enter in the browser, because the browser is on the user's
+  computer, not the server. The user approves the sign-in in Connect.
+- **Databricks and Snowflake** connections that Workbench manages appear under **Managed
+  credentials**.
+- **Joining a shared project uses the Command Palette.** A share page's **Open in Positron** button
+  opens Positron Desktop from the user's own browser, so on Workbench users join from the Command
+  Palette instead (see [Joining shared projects](#joining-shared-projects)).
+
 ::: {.callout-note}
 ## The rest of this page is optional
-Once Workbench meets these requirements, most users can set up Braids themselves by following
+Once Workbench meets the [requirements](#requirements), most users can set up Braids themselves by following
 the [User Guide](user-guide.qmd). The settings below are for administrators who want to change
 the defaults for their users.
 :::
@@ -122,24 +143,3 @@ Braids uses the same LLM providers as Posit Assistant. On Workbench, Posit Assis
 Workbench-managed credentials for some providers: for example, the Posit Connect LLM gateway when
 `PWB_CONNECT_MANAGED_CREDENTIAL=true`, and Databricks. To add a provider, control which ones
 users can pick, or use the gateway, see [LLM provider](setup-llm-provider.qmd).
-
-## Joining shared projects {#joining-shared-projects}
-
-A share page's **Open in Positron** button is a `positron://` link, which the user's own browser
-hands to Positron Desktop on their computer, never to their Workbench session. On Workbench, users
-instead copy the URL under **Using Posit Workbench?** on the share page, and paste it into
-**Open Braids Sharing URL…** in the Command Palette. The User Guide covers this in
-[Open a shared project](user-sharing.qmd#join-on-workbench).
-
-Tell your users about this when you roll Braids out on Workbench.
-
-## Differences users will notice
-
-- **Sync sign-in is automatic with identity federation.** Otherwise, Braids signs in to Connect
-  through Workbench, or shows a code to enter in the browser, because the browser is on the user's
-  computer, not the server. The user approves the sign-in in Connect.
-- **Databricks and Snowflake** connections that Workbench manages appear under **Managed
-  credentials**.
-- **Joining a shared project uses the Command Palette.** A share page's **Open in Positron** button
-  opens Positron Desktop from the user's own browser, so on Workbench users join from the Command
-  Palette instead (see [Joining shared projects](#joining-shared-projects)).
