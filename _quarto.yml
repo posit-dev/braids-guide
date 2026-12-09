@@ -33,8 +33,6 @@ website:
         contents:
           - text: "Overview"
             href: setup-guide.qmd
-          - text: "Sync server on Connect"
-            href: setup-sync-server.qmd
           - text: "LLM provider"
             href: setup-llm-provider.qmd
           - text: "Positron Desktop"
@@ -44,6 +42,8 @@ website:
           - text: "---"
           - text: "Optional extra: Braids on Connect"
             href: setup-connect.qmd
+          - text: "Sync server on Connect"
+            href: setup-sync-server.qmd
 
 format:
   html:
