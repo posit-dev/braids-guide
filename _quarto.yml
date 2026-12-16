@@ -4,11 +4,18 @@ project:
 website:
   title: "Posit Braids Guides"
   favicon: images/braids.svg
+  search:
+    location: sidebar
+  navbar:
+    background: "#FFFFFF"
+    title: false
+    logo: images/posit-logo.png
+    logo-alt: "Posit"
+    logo-href: https://posit.co
   sidebar:
     style: docked
-    logo: images/braids.svg
-    logo-alt: ""
-    title: "Braids"
+    header: |
+      <a href="./index.html" class="braids-sidebar-brand"><img src="./images/braids.svg" alt=""><span>Braids</span></a>
     contents:
       - text: "Home"
         href: index.qmd

@@ -1,19 +1,29 @@
+/* Posit logo bar across the top of every page. */
+.navbar {
+  border-bottom: 1px solid #dee2e6;
+}
+
+.navbar-brand-logo .navbar-logo {
+  height: 30px;
+  max-height: none;
+}
+
 /* Braids mark and title on one line, as in the Braids sign-in dialog and sync server pages. */
-.sidebar-header {
+.braids-sidebar-brand {
   display: flex;
   align-items: center;
   gap: 0.6rem;
+  margin: 0.5rem 0 0.75rem;
+  color: #404041;
+  text-decoration: none;
 }
 
-.sidebar-header .sidebar-logo {
+.braids-sidebar-brand img {
   width: 2.25rem;
   height: 2.25rem;
-  max-width: none;
-  padding: 0;
-  margin: 0;
 }
 
-.sidebar-header .sidebar-title {
+.braids-sidebar-brand span {
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: -0.01em;
