@@ -10,7 +10,8 @@ website:
     logo-alt: ""
     title: "Braids"
     contents:
-      - index.qmd
+      - text: "Home"
+        href: index.qmd
       - section: "User Guide"
         href: user-guide.qmd
         contents:

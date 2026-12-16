@@ -1,14 +1,178 @@
 ---
-title: "Posit Braids Guides"
-subtitle: "Braids in Positron and on Posit Connect, with a sync server on Posit Connect"
+title: "Braids"
+description: "The agentic data science environment from Posit."
+toc: false
+body-classes: braids-home
+resources:
+  - videos/braids-intro.mp4
+  - videos/braids-intro.vtt
+  - videos/braids-intro-poster.jpg
 ---
 
-::: {.callout-warning title="Draft"}
-Braids is experimental, and these guides describe it as it works today. Some steps will change.
+::: {.braids-hero}
+
+::: {.braids-hero-title}
+![](images/braids.svg){.braids-hero-logo fig-alt=""}
+
+<h1>Braids</h1>
 :::
 
-- **[User Guide](user-guide.qmd)**: start using Braids from scratch, sign in to your team's sync
-  server, add data, and publish reports.
-- **[Deployment Guide](setup-guide.qmd)**: deploy the sync server on Posit Connect, and set up Braids
-  in Positron on Desktop and on Posit Workbench, with Braids on Posit Connect as an optional
-  extra.
+[The agentic data science environment from Posit.]{.braids-hero-descriptor}
+
+We're building Braids so that anyone who works with data can get from a question to an answer
+they trust and can share. You ask in plain language, and the agent does the work in code you can
+always see. What you make stays reproducible, and connected to the data it came from.
+
+:::
+
+```{=html}
+<video class="braids-hero-video" controls playsinline preload="metadata"
+  poster="videos/braids-intro-poster.jpg"
+  aria-label="Braids intro video: from a question to a live dashboard, in one conversation.">
+  <source src="videos/braids-intro.mp4" type="video/mp4">
+  <track kind="captions" src="videos/braids-intro.vtt" srclang="en" label="English">
+</video>
+```
+
+::: {.braids-section}
+
+## How it works
+
+[Three steps, all in one conversation with the agent.]{.braids-section-lede}
+
+::: {.grid .braids-steps}
+
+::: {.g-col-12 .g-col-md-4 .braids-step}
+### Load data
+
+Connect a database or a pin from Posit Connect, and ask the agent what's in it.
+
+[Loading Data →](user-data.qmd){.braids-more}
+:::
+
+::: {.g-col-12 .g-col-md-4 .braids-step}
+### Build
+
+Ask for charts and tables. Keep the ones you want, combine them into a report or dashboard.
+
+[Creating Reports and Dashboards →](user-reports.qmd){.braids-more}
+:::
+
+::: {.g-col-12 .g-col-md-4 .braids-step}
+### Publish
+
+Send reports and dashboards to Posit Connect for everyone who needs them.
+
+[Publishing →](user-publishing.qmd){.braids-more}
+:::
+
+:::
+
+:::
+
+::: {.grid .braids-feature}
+
+::: {.g-col-12 .g-col-md-6 .braids-feature-text}
+## Turn results into reports
+
+As you explore, mark the charts and tables you want to keep, and the agent builds on them as you
+go. When you're ready, ask for a report or dashboard. The agent writes it with a live preview next
+to the conversation, and you can edit it or ask for changes.
+
+[Creating Reports and Dashboards →](user-reports.qmd){.braids-more}
+:::
+
+::: {.g-col-12 .g-col-md-6 .order-md-first .braids-feature-image-narrow}
+![](images/home-report.png){.braids-shot fig-alt="The panel next to a conversation, with tiles for the Monthly sales report, the analysis notes and a chart, and a preview of the Monthly sales report."}
+:::
+
+:::
+
+::: {.grid .braids-feature}
+
+::: {.g-col-12 .g-col-md-6 .braids-feature-text}
+## Live, not a snapshot
+
+A dashboard published from Braids doesn't carry a duplicate copy of your data. Each time it loads, it queries
+the database from Connect, so they see the data as it is right now. There's no export to go stale,
+and no question about where the numbers came from.
+
+[Publishing →](user-publishing.qmd){.braids-more}
+:::
+
+::: {.g-col-12 .g-col-md-6}
+![](images/home-dashboard.png){.braids-shot fig-alt="A Braids dashboard with three headline numbers, a chart of fuel efficiency against weight, and a summary table."}
+:::
+
+:::
+
+::: {.grid .braids-feature}
+
+::: {.g-col-12 .g-col-md-6 .braids-feature-text}
+## Agent first. Code always.
+
+You don't need to read code to use Braids, but it's always there. Every chart, table, report and
+dashboard is code on disk, and each database or pin has the loader code that connects to
+it. Open a project in Positron, or any editor, to check what was done and run it again.
+
+[Working with Agent Artifacts →](user-artifacts.qmd){.braids-more}
+:::
+
+::: {.g-col-12 .g-col-md-6 .order-md-first .braids-feature-image-narrow}
+![](images/report-edit.png){.braids-shot fig-alt="A report's source open for editing in Braids, with line numbers and Done and Cancel buttons."}
+:::
+
+:::
+
+::: {.grid .braids-feature}
+
+::: {.g-col-12 .g-col-md-6 .braids-feature-text}
+## Work together
+
+Projects keep data sources, conversations and artifacts together. Share a project and colleagues
+open it in Braids too: they see who's there, follow every conversation, and pick
+up where you left off.
+
+[Project Sharing and Collaboration →](user-sharing.qmd){.braids-more}
+:::
+
+::: {.g-col-12 .g-col-md-6 .braids-feature-image-narrow}
+![](images/home-share.png){.braids-shot fig-alt="The Share project panel, listing the owner and an editor, with general access and a Copy link button."}
+:::
+
+:::
+
+::: {.braids-band}
+
+## Where Braids is going {#where-braids-is-going}
+
+Today, Braids is built for the everyday analyst: someone who knows their data and their
+questions, and wants answers they can share. Next, we'll add more of a full development
+environment, revealed as you need it, so the same project works for a data scientist who wants
+every tool.
+
+:::
+
+::: {.braids-section}
+
+## Guides
+
+::: {.grid .braids-guides}
+
+::: {.g-col-12 .g-col-md-6 .braids-guide}
+### [User Guide →](user-guide.qmd)
+
+Start using Braids, sign in to your team's sync server, add data, and publish reports and
+dashboards.
+:::
+
+::: {.g-col-12 .g-col-md-6 .braids-guide}
+### [Deployment Guide →](setup-guide.qmd)
+
+Deploy the sync server on Posit Connect, and set up Braids in Positron on Desktop, Posit
+Workbench, and Posit Connect.
+:::
+
+:::
+
+:::

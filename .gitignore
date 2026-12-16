@@ -3,3 +3,6 @@
 /release/
 
 **/*.quarto_ipynb
+
+/.env
+/_dev/

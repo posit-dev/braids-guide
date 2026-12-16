@@ -1,0 +1,57 @@
+meta:
+  name: Posit
+  link: https://posit.co
+
+color:
+  palette:
+    blue: "#447099"
+    dark-blue: "#22384C"
+    navy: "#111C26"
+    gray: "#404041"
+    mid-gray: "#717171"
+    orange: "#EE6331"
+    off-white: "#F3F6F8"
+    white: "#FFFFFF"
+    red: "#D44000"
+    yellow: "#E7B10A"
+  foreground: gray
+  background: white
+  primary: blue
+  secondary: mid-gray
+  dark: navy
+  light: off-white
+  info: blue
+  warning: yellow
+  danger: red
+
+typography:
+  fonts:
+    - family: Open Sans
+      source: file
+      files:
+        - path: fonts/OpenSans.woff2
+          weight: 300
+        - path: fonts/OpenSans.woff2
+          weight: 400
+        - path: fonts/OpenSans.woff2
+          weight: 700
+        - path: fonts/OpenSans-Italic.woff2
+          weight: 400
+          style: italic
+    - family: Source Code Pro
+      source: file
+      files:
+        - path: fonts/SourceCodePro.woff2
+          weight: 400
+  base:
+    family: Open Sans
+    weight: 400
+    line-height: 1.6
+  headings:
+    family: Open Sans
+    weight: 700
+    color: gray
+  monospace:
+    family: Source Code Pro
+  link:
+    color: blue
