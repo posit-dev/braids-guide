@@ -17,7 +17,7 @@ resources:
 <h1>Braids</h1>
 :::
 
-[The agentic data science environment from Posit.]{.braids-hero-descriptor}
+[The agentic data science environment from [Posit](https://posit.co).]{.braids-hero-descriptor}
 
 We're building Braids so that anyone who works with data can get from a question to an answer
 they trust and can share. You ask in plain language, and the agent does the work in code you can
