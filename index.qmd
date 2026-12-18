@@ -11,17 +11,21 @@ resources:
 
 ::: {.braids-hero}
 
-::: {.braids-hero-title}
-![](images/braids.svg){.braids-hero-logo fig-alt=""}
+```{=html}
+<div class="braids-lockup" role="img" aria-label="Braids by Posit">
+  <img class="braids-lockup-mark" src="images/braids.svg" alt="">
+  <h1>Braids</h1>
+  <span class="braids-lockup-by">by Posit</span>
+</div>
 
-<h1>Braids</h1>
-:::
+<p class="braids-hero-descriptor">The agentic data science<br>
+environment from <a href="https://posit.co"><img class="braids-posit-logo" src="images/posit-logo.png" alt="Posit"></a></p>
 
-[The agentic data science environment from [Posit](https://posit.co).]{.braids-hero-descriptor}
-
-We're building Braids so that anyone who works with data can get from a question to an answer
-they trust and can share. You ask in plain language, and the agent does the work in code you can
-always see. What you make stays reproducible, and connected to the data it came from.
+<p class="braids-hero-lede">We're building Braids for anyone who works with data. Braids takes you from a question<br>
+to an answer you can trust and share. Ask in plain language, and the agent does the work<br>
+in code you can always see. Everything you make stays reproducible<br>
+and connected to the data it came from.</p>
+```
 
 :::
 
