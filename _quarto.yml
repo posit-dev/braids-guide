@@ -6,12 +6,6 @@ website:
   favicon: images/braids.svg
   search:
     location: sidebar
-  navbar:
-    background: "#FFFFFF"
-    title: false
-    logo: images/posit-logo.png
-    logo-alt: "Posit"
-    logo-href: https://posit.co
   sidebar:
     style: docked
     header: |
